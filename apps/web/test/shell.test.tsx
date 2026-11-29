@@ -32,13 +32,14 @@ describe("SiteFooter", () => {
     expect(screen.queryByText(shellMessages.en.footer.disclaimer)).toBeNull();
   });
 
-  it("has a labelled navigation with the five site links", () => {
+  it("has a labelled navigation with the six site links", () => {
     render(<SiteFooter locale="en" />);
     const nav = screen.getByRole("navigation", { name: shellMessages.en.footer.navLabel });
     const links = within(nav).getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/how-it-works",
       "/help",
+      "/fraud",
       "/legal/disclaimer",
       "/legal/privacy",
       "/legal/terms",

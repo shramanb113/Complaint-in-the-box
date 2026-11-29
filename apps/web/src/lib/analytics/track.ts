@@ -19,7 +19,11 @@ export type AnalyticsEvent =
   | "reminder_downloaded"
   | "outcome_link_clicked"
   | "filing_checked"
-  | "filing_kit_printed";
+  | "filing_kit_printed"
+  | "fraud_assessed"
+  | "fraud_letter_copied"
+  | "fraud_email_opened"
+  | "fraud_steps_shared";
 
 export type AnalyticsProps = Record<string, string | number | boolean>;
 
