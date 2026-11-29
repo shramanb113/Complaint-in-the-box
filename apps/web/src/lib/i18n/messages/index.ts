@@ -5,6 +5,7 @@ import { howItWorksMessages } from "./how-it-works";
 import { intakeMessages } from "./intake";
 import { packetMessages } from "./packet";
 import { filingMessages } from "./filing";
+import { seoMessages } from "./seo";
 
 /** Every block of site text. The parity test walks this registry, so add each new block here. */
 export const ALL_MESSAGES = {
@@ -15,4 +16,5 @@ export const ALL_MESSAGES = {
   intake: intakeMessages,
   packet: packetMessages,
   filing: filingMessages,
+  seo: seoMessages,
 } as const;

@@ -61,6 +61,6 @@ export function needsCompanyName(config: FormConfig, platform: string): boolean 
 }
 
 /** What the form starts with: the default remedy and a 7-day deadline, everything else empty. */
-export function defaultRaw(config: FormConfig): RawIntake {
-  return { ...EMPTY_RAW, desiredRemedy: config.remedies[0], deadlineDays: "7" };
+export function defaultRaw(config: FormConfig, platform?: Platform): RawIntake {
+  return { ...EMPTY_RAW, platform: platform ?? "", desiredRemedy: config.remedies[0], deadlineDays: "7" };
 }

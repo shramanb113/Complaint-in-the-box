@@ -1,5 +1,13 @@
 export const SITE = { name: "Nyay Patra" } as const;
 
+const DEFAULT_SITE_URL = "https://nyaypatra.vercel.app";
+
+/** The public origin, for canonical links, the sitemap and robots.txt. Set SITE_URL when the domain changes. */
+export function siteUrl(env: { SITE_URL?: string | undefined; [key: string]: string | undefined } = process.env): string {
+  const value = env.SITE_URL?.trim().replace(/\/+$/, "");
+  return value && /^https?:\/\/[^\s/]+$/.test(value) ? value : DEFAULT_SITE_URL;
+}
+
 const EMAIL_SHAPE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 /**

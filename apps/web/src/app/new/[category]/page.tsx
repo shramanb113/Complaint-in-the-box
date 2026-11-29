@@ -17,12 +17,12 @@ import { submitIntakeAction } from "./actions";
 
 interface Props {
   params: Promise<{ category: string }>;
-  searchParams: Promise<{ template?: string | string[] }>;
+  searchParams: Promise<{ template?: string | string[]; platform?: string | string[] }>;
 }
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const [{ category }, { template }] = await Promise.all([params, searchParams]);
-  const route = parseNewRoute(category, template);
+  const [{ category }, { template, platform }] = await Promise.all([params, searchParams]);
+  const route = parseNewRoute(category, template, platform);
   if (!route) return {};
   const picker = pickerMessages[await getLocale()];
   return { title: route.templateId ? picker.templates[route.templateId] : picker.categories[route.category].title };
@@ -31,8 +31,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 const heading = "font-display text-4xl font-extrabold leading-tight tracking-tighter";
 
 export default async function NewComplaintPage({ params, searchParams }: Props) {
-  const [{ category }, { template }] = await Promise.all([params, searchParams]);
-  const route = parseNewRoute(category, template);
+  const [{ category }, { template, platform }] = await Promise.all([params, searchParams]);
+  const route = parseNewRoute(category, template, platform);
   if (!route) notFound();
 
   const locale = await getLocale();
@@ -76,6 +76,7 @@ export default async function NewComplaintPage({ params, searchParams }: Props) 
       </Link>
       <IntakeForm
         templateId={route.templateId}
+        initialPlatform={route.platform}
         locale={locale}
         strings={t}
         packetStrings={packetMessages[locale]}

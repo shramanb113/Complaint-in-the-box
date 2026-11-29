@@ -40,4 +40,15 @@ describe("parseNewRoute", () => {
     expect(parseNewRoute("ecommerce", "")).toEqual({ category: "ecommerce" });
     expect(parseNewRoute("ecommerce", ["ecom_wrong_item"])).toEqual({ category: "ecommerce" });
   });
+
+  it("pre-picks a company only when the form offers it for that situation", () => {
+    expect(parseNewRoute("food", "food_missing_item", "swiggy")).toEqual({
+      category: "food",
+      templateId: "food_missing_item",
+      platform: "swiggy",
+    });
+    expect(parseNewRoute("food", "food_missing_item", "flipkart")).toEqual({ category: "food", templateId: "food_missing_item" });
+    expect(parseNewRoute("food", "food_missing_item", "other")).toEqual({ category: "food", templateId: "food_missing_item" });
+    expect(parseNewRoute("food", undefined, "swiggy")).toEqual({ category: "food" });
+  });
 });

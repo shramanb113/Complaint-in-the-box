@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/shell/site-footer";
 import { SiteHeader } from "@/components/shell/site-header";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { shellMessages } from "@/lib/i18n/messages/shell";
-import { SITE } from "@/lib/site";
+import { SITE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
@@ -33,6 +33,7 @@ const spaceMono = Space_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   const meta = shellMessages[await getLocale()].meta;
   return {
+    metadataBase: new URL(siteUrl()),
     title: { default: meta.title, template: `%s | ${SITE.name}` },
     description: meta.description,
     // Public pages are indexable from Milestone 4. /packet/[id] and /design each set their own

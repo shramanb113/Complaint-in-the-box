@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, ChipGroup, DateField, Field, FieldGroup, Input, MoneyField, Textarea } from "@nyaypatra/ui";
-import { MIN_ISO_DATE, type TemplateId } from "@nyaypatra/core";
+import { MIN_ISO_DATE, type Platform, type TemplateId } from "@nyaypatra/core";
 import { PacketView } from "@/components/packet/packet-view";
 import { track } from "@/lib/analytics/track";
 import { fill } from "@/lib/i18n/define";
@@ -18,6 +18,8 @@ import { validateIntakeForm } from "@/lib/intake/validate";
 
 export interface IntakeFormProps {
   templateId: TemplateId;
+  /** A company chosen on the page the person came from, so they do not pick it twice. */
+  initialPlatform?: Platform;
   locale: UiLocale;
   strings: IntakeStrings;
   packetStrings: PacketStrings;
@@ -39,9 +41,9 @@ function serverNow(today: string): Date | undefined {
   return Number.isNaN(moment.getTime()) ? undefined : moment;
 }
 
-export function IntakeForm({ templateId, locale, strings: t, packetStrings, disclaimer, today, action }: IntakeFormProps) {
+export function IntakeForm({ templateId, initialPlatform, locale, strings: t, packetStrings, disclaimer, today, action }: IntakeFormProps) {
   const config = formConfig(templateId);
-  const [values, setValues] = useState<RawIntake>(() => defaultRaw(config));
+  const [values, setValues] = useState<RawIntake>(() => defaultRaw(config, initialPlatform));
   const [errors, setErrors] = useState<FormErrors>({});
   const [state, formAction, pending] = useActionState(action, IDLE);
   const formRef = useRef<HTMLFormElement>(null);
