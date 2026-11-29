@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Baloo_2, Bricolage_Grotesque, Mukta, Space_Mono } from "next/font/google";
 import { MotionLayer } from "@/components/motion/motion-layer";
 import { AnalyticsScript } from "@/components/analytics-script";
 import { SiteFooter } from "@/components/shell/site-footer";
@@ -8,27 +7,8 @@ import { SiteHeader } from "@/components/shell/site-header";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { shellMessages } from "@/lib/i18n/messages/shell";
 import { SITE, siteUrl } from "@/lib/site";
+import "./fonts.css";
 import "./globals.css";
-
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
-const baloo = Baloo_2({
-  subsets: ["devanagari", "latin"],
-  weight: ["600", "800"],
-  variable: "--font-baloo",
-  display: "swap",
-});
-const mukta = Mukta({
-  subsets: ["devanagari", "latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-mukta",
-  display: "swap",
-});
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
-  display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = shellMessages[await getLocale()].meta;
@@ -48,7 +28,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const nonce = (await headers()).get("x-nonce") ?? "";
   return (
-    <html lang={locale} className={`${bricolage.variable} ${baloo.variable} ${mukta.variable} ${spaceMono.variable}`}>
+    <html lang={locale}>
       <body className="flex min-h-dvh flex-col antialiased">
         <AnalyticsScript nonce={nonce} />
         <MotionLayer />
