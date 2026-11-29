@@ -16,7 +16,14 @@ export interface PacketStrings {
   portalHelp: string;
   links: string;
   nextSteps: string;
-  tabLabels: { whatsapp: string; email: string; portal: string };
+  tabLabels: { whatsapp: string; email: string; portal: string; grievance: string };
+  grievance: {
+    title: string;
+    intro: string;
+    stepsTitle: string;
+    steps: { company_reply: string; grievance_officer: string; no_acknowledgement: string; not_resolved: string };
+    note: string;
+  };
   whatsappSend: string;
   emailOpen: string;
   emailGmail: string;
@@ -36,6 +43,10 @@ export interface PacketStrings {
     outcomeHint: string;
     outcomeSubject: string;
     outcomeBody: string;
+    remindAll: string;
+    remindAllHint: string;
+    shareDates: string;
+    shareDatesText: string;
   };
   language: { en: string; hi: string };
   copy: string;
@@ -76,7 +87,19 @@ export const packetMessages = defineMessages<PacketStrings>(
     portalHelp: "Paste these into the matching boxes on the portal. The portal is in English.",
     links: "Official links",
     nextSteps: "What to do next",
-    tabLabels: { whatsapp: "WhatsApp", email: "Email + PDF", portal: "Portal" },
+    tabLabels: { whatsapp: "WhatsApp", email: "Email + PDF", portal: "Portal", grievance: "Grievance Officer" },
+    grievance: {
+      title: "If the chat gets you nowhere",
+      intro: "Every online platform must name a Grievance Officer. Under the E-Commerce Rules, 2020 they must acknowledge your complaint in 48 hours and resolve it within one month. Send this letter on the reply-by date.",
+      stepsTitle: "Your dates",
+      steps: {
+        company_reply: "Reply-by date: wait for the company until today",
+        grievance_officer: "Send the Grievance Officer letter",
+        no_acknowledgement: "No acknowledgement yet? You may go to the National Consumer Helpline (1915)",
+        not_resolved: "Still not resolved after one month? Go to the National Consumer Helpline (1915)",
+      },
+      note: "The dates count from the day you made this letter.",
+    },
     whatsappSend: "Send on WhatsApp",
     emailOpen: "Open in email app",
     emailGmail: "Open in Gmail",
@@ -94,8 +117,12 @@ export const packetMessages = defineMessages<PacketStrings>(
       remindTitle: "Reply deadline: {company}",
       remindBody:
         "Today is the date you gave {company} to reply. If they have not, the next step is:\n{step}\n\nYour Nyay Patra link may have expired by now, so keep your own copy of the letter.",
-      outcome: "Tell us how it went",
-      outcomeHint: "Opens an email to us. Share only what you are comfortable with, and leave out your name, phone number and account details.",
+      outcome: "Tell us how it went (anonymous)",
+      outcomeHint: "Two taps. We keep no name, no letter and no order details.",
+      remindAll: "Add all my dates to my calendar",
+      remindAllHint: "One file with every date above and a last reminder to tell us how it went. Made in your browser; nothing is sent to us.",
+      shareDates: "Send these dates to my WhatsApp",
+      shareDatesText: "My complaint dates:\n{lines}\n\nTell us how it went: {link}",
       outcomeSubject: "How it went with my complaint",
       outcomeBody:
         "Did it work? (yes / partly / no)\n\nWhat happened:\n\nMay we share this without your name? (yes / no)\n\nPlease do not include your name, phone number or account details.",
@@ -147,7 +174,19 @@ export const packetMessages = defineMessages<PacketStrings>(
     portalHelp: "पोर्टल पर इन्हें संबंधित खानों में पेस्ट करें। पोर्टल अंग्रेज़ी में है।",
     links: "आधिकारिक लिंक",
     nextSteps: "आगे क्या करें",
-    tabLabels: { whatsapp: "व्हाट्सऐप", email: "ईमेल + PDF", portal: "पोर्टल" },
+    tabLabels: { whatsapp: "व्हाट्सऐप", email: "ईमेल + PDF", portal: "पोर्टल", grievance: "शिकायत अधिकारी" },
+    grievance: {
+      title: "अगर चैट से बात न बने",
+      intro: "हर ऑनलाइन प्लेटफ़ॉर्म को एक शिकायत अधिकारी रखना होता है। ई-कॉमर्स नियम, 2020 के तहत उन्हें 48 घंटे में पावती देनी है और एक महीने में समाधान करना है। जवाब की आख़िरी तारीख़ पर यह पत्र भेजें।",
+      stepsTitle: "आपकी तारीख़ें",
+      steps: {
+        company_reply: "जवाब की आख़िरी तारीख़: आज तक कंपनी का इंतज़ार करें",
+        grievance_officer: "शिकायत अधिकारी को पत्र भेजें",
+        no_acknowledgement: "पावती नहीं मिली? आप राष्ट्रीय उपभोक्ता हेल्पलाइन (1915) जा सकते हैं",
+        not_resolved: "एक महीने बाद भी हल नहीं हुआ? राष्ट्रीय उपभोक्ता हेल्पलाइन (1915) जाएँ",
+      },
+      note: "तारीख़ें उस दिन से गिनी गई हैं जिस दिन आपने यह पत्र बनाया।",
+    },
     whatsappSend: "व्हाट्सऐप पर भेजें",
     emailOpen: "ईमेल ऐप में खोलें",
     emailGmail: "Gmail में खोलें",
@@ -165,8 +204,12 @@ export const packetMessages = defineMessages<PacketStrings>(
       remindTitle: "जवाब की आख़िरी तारीख़: {company}",
       remindBody:
         "आज वह तारीख़ है जो आपने {company} को जवाब देने के लिए दी थी। अगर जवाब नहीं आया, तो अगला कदम यह है:\n{step}\n\nहो सकता है आपका Nyay Patra लिंक अब तक बंद हो चुका हो, इसलिए पत्र की अपनी कॉपी रखें।",
-      outcome: "हमें बताएँ कैसा रहा",
-      outcomeHint: "यह हमें ईमेल खोलता है। उतना ही बताएँ जितना आप सहज हों, और अपना नाम, फ़ोन नंबर और खाते की जानकारी न लिखें।",
+      outcome: "हमें बताएँ कैसा रहा (गुमनाम)",
+      outcomeHint: "बस दो टैप। हम कोई नाम, पत्र या ऑर्डर का ब्योरा नहीं रखते।",
+      remindAll: "मेरी सभी तारीख़ें कैलेंडर में जोड़ें",
+      remindAllHint: "ऊपर की हर तारीख़ और \"कैसा रहा\" बताने की आख़िरी याद एक ही फ़ाइल में। यह आपके ब्राउज़र में बनती है; हमें कुछ नहीं भेजा जाता।",
+      shareDates: "ये तारीख़ें मेरे व्हाट्सऐप पर भेजें",
+      shareDatesText: "मेरी शिकायत की तारीख़ें:\n{lines}\n\nकैसा रहा, बताएँ: {link}",
       outcomeSubject: "मेरी शिकायत का नतीजा",
       outcomeBody:
         "क्या काम हुआ? (हाँ / कुछ हद तक / नहीं)\n\nक्या हुआ:\n\nक्या हम इसे आपका नाम हटाकर साझा कर सकते हैं? (हाँ / नहीं)\n\nकृपया अपना नाम, फ़ोन नंबर या खाते की जानकारी न लिखें।",

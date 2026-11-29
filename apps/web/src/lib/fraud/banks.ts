@@ -4,20 +4,22 @@ export interface Bank {
   slug: string;
   name: string;
   kind: BankKind;
+  /** Written only when read off the bank's own published page: a wrong recipient silently loses the complaint. */
+  nodalEmail?: string;
 }
 
-/** Names only: no contact details, which change and are not ours to vouch for. Slugs are URLs, so treat them as permanent. */
+/** Slugs are URLs, so treat them as permanent. Emails are filled only where the bank publishes one itself. */
 export const BANKS: readonly Bank[] = [
-  { slug: "sbi", name: "State Bank of India", kind: "commercial" },
-  { slug: "hdfc-bank", name: "HDFC Bank", kind: "commercial" },
+  { slug: "sbi", name: "State Bank of India", kind: "commercial", nodalEmail: "pno@sbi.co.in" },
+  { slug: "hdfc-bank", name: "HDFC Bank", kind: "commercial", nodalEmail: "nodal.officer@hdfc.bank.in" },
   { slug: "icici-bank", name: "ICICI Bank", kind: "commercial" },
-  { slug: "axis-bank", name: "Axis Bank", kind: "commercial" },
-  { slug: "kotak-mahindra-bank", name: "Kotak Mahindra Bank", kind: "commercial" },
-  { slug: "punjab-national-bank", name: "Punjab National Bank", kind: "commercial" },
+  { slug: "axis-bank", name: "Axis Bank", kind: "commercial", nodalEmail: "nodal.officer@axis.bank.in" },
+  { slug: "kotak-mahindra-bank", name: "Kotak Mahindra Bank", kind: "commercial", nodalEmail: "pno@kotak.com" },
+  { slug: "punjab-national-bank", name: "Punjab National Bank", kind: "commercial", nodalEmail: "pno@pnb.bank.in" },
   { slug: "bank-of-baroda", name: "Bank of Baroda", kind: "commercial" },
   { slug: "canara-bank", name: "Canara Bank", kind: "commercial" },
-  { slug: "union-bank-of-india", name: "Union Bank of India", kind: "commercial" },
-  { slug: "indian-bank", name: "Indian Bank", kind: "commercial" },
+  { slug: "union-bank-of-india", name: "Union Bank of India", kind: "commercial", nodalEmail: "pno@unionbankofindia.bank.in" },
+  { slug: "indian-bank", name: "Indian Bank", kind: "commercial", nodalEmail: "nodalofficer@indianbank.bank.in" },
   { slug: "bank-of-india", name: "Bank of India", kind: "commercial" },
   { slug: "central-bank-of-india", name: "Central Bank of India", kind: "commercial" },
   { slug: "indian-overseas-bank", name: "Indian Overseas Bank", kind: "commercial" },
@@ -25,15 +27,15 @@ export const BANKS: readonly Bank[] = [
   { slug: "bank-of-maharashtra", name: "Bank of Maharashtra", kind: "commercial" },
   { slug: "punjab-and-sind-bank", name: "Punjab & Sind Bank", kind: "commercial" },
   { slug: "idbi-bank", name: "IDBI Bank", kind: "commercial" },
-  { slug: "yes-bank", name: "Yes Bank", kind: "commercial" },
-  { slug: "indusind-bank", name: "IndusInd Bank", kind: "commercial" },
-  { slug: "idfc-first-bank", name: "IDFC FIRST Bank", kind: "commercial" },
+  { slug: "yes-bank", name: "Yes Bank", kind: "commercial", nodalEmail: "principal.nodalofficer@yes.bank.in" },
+  { slug: "indusind-bank", name: "IndusInd Bank", kind: "commercial", nodalEmail: "nodal.officer@indusind.com" },
+  { slug: "idfc-first-bank", name: "IDFC FIRST Bank", kind: "commercial", nodalEmail: "pno@idfcfirstbank.com" },
   { slug: "federal-bank", name: "Federal Bank", kind: "commercial" },
-  { slug: "rbl-bank", name: "RBL Bank", kind: "commercial" },
-  { slug: "south-indian-bank", name: "South Indian Bank", kind: "commercial" },
+  { slug: "rbl-bank", name: "RBL Bank", kind: "commercial", nodalEmail: "principalnodalofficer@rbl.bank.in" },
+  { slug: "south-indian-bank", name: "South Indian Bank", kind: "commercial", nodalEmail: "nodalofficer@sib.co.in" },
   { slug: "bandhan-bank", name: "Bandhan Bank", kind: "commercial" },
-  { slug: "au-small-finance-bank", name: "AU Small Finance Bank", kind: "small_or_payments" },
-  { slug: "airtel-payments-bank", name: "Airtel Payments Bank", kind: "small_or_payments" },
+  { slug: "au-small-finance-bank", name: "AU Small Finance Bank", kind: "small_or_payments", nodalEmail: "pno@aubank.in" },
+  { slug: "airtel-payments-bank", name: "Airtel Payments Bank", kind: "small_or_payments", nodalEmail: "pno@airtelbank.com" },
   { slug: "india-post-payments-bank", name: "India Post Payments Bank", kind: "small_or_payments" },
 ];
 

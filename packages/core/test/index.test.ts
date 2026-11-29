@@ -58,6 +58,11 @@ describe("@nyaypatra/core public entry point", () => {
       "buildCreditLetter",
       "DOCUMENT_PENALTY_PER_DAY",
       "CREDIT_PENALTY_PER_DAY",
+      "buildGrievanceLetter",
+      "escalationSteps",
+      "hasGrievanceOfficerStep",
+      "GRIEVANCE_ACK_DAYS",
+      "GRIEVANCE_RESOLVE_DAYS",
     ];
     for (const name of expected) {
       expect(core, name).toHaveProperty(name);

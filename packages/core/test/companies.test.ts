@@ -18,10 +18,10 @@ describe("loadCompanyCatalog", () => {
   });
 
   it("loads swiggy, zomato, and zepto entries with all required fields", () => {
-    expect(entryFor("swiggy").legalName).toBe("Bundl Technologies Private Limited (Swiggy)");
+    expect(entryFor("swiggy").legalName).toBe("Swiggy Limited (formerly Bundl Technologies Private Limited)");
     expect(entryFor("swiggy").grievanceUrl).toMatch(/^https:\/\//);
-    expect(entryFor("zomato").legalName).toBe("Zomato Limited");
-    expect(entryFor("zepto").legalName).toBe("Kiranakart Technologies Private Limited (Zepto)");
+    expect(entryFor("zomato").legalName).toBe("Eternal Limited (formerly Zomato Limited)");
+    expect(entryFor("zepto").legalName).toBe("Zepto Marketplace Private Limited");
   });
 
   it("has no entry for 'other' (the type says so: a lookup is possibly undefined)", () => {

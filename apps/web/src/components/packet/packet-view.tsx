@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, ChatBubble, CopyButton, DeadlineTag, Tabs, TabsContent, TabsList, TabsTrigger } from "@nyaypatra/ui";
-import { applyUtr, formatYMDEn, formatYMDHi, loadCompanyCatalog, packetDeadline, ymdToIsoDate, type Packet } from "@nyaypatra/core";
+import { addDaysToYMD, applyUtr, escalationSteps, formatYMDEn, formatYMDHi, loadCompanyCatalog, packetDeadline, ymdToIsoDate, type Packet } from "@nyaypatra/core";
 import { FilingReady } from "@/components/packet/filing-ready";
 import { UtrBox } from "@/components/packet/utr-box";
 import { fill } from "@/lib/i18n/define";
 import { track } from "@/lib/analytics/track";
 import { EmailButtons } from "@/components/email-buttons";
 import { buildEmailLinks } from "@/lib/mailto";
-import { buildReminderIcs } from "@/lib/reminder";
+import { buildReminderIcs, buildScheduleIcs } from "@/lib/reminder";
 import type { UiLocale } from "@/lib/i18n/locale";
 import { filingMessages } from "@/lib/i18n/messages/filing";
 import type { PacketStrings } from "@/lib/i18n/messages/packet";
@@ -24,8 +24,6 @@ export interface PacketViewProps {
   isNew: boolean;
   /** Form action that deletes this letter now. Leave out when the letter was not saved. */
   deleteAction?: (formData: FormData) => Promise<void>;
-  /** Where "Tell us how it went" emails go. Leave out and that link is not shown. */
-  contactEmail?: string;
 }
 
 const box = "whitespace-pre-wrap break-words rounded-field border-2 border-ink p-3 text-[15px] font-medium";
@@ -47,7 +45,7 @@ function PortalList({ fields }: { fields: Record<string, string> }) {
  * The one place a Packet becomes WhatsApp/email/portal content. `applyUtr` runs here, client-side,
  * with whatever the person has typed into UtrBox — the token never resolves on the server (D3).
  */
-export function PacketView({ packet, locale, strings: t, expiresLine, isNew, deleteAction, contactEmail }: PacketViewProps) {
+export function PacketView({ packet, locale, strings: t, expiresLine, isNew, deleteAction }: PacketViewProps) {
   const [utr, setUtr] = useState("");
   const [printingKit, setPrintingKit] = useState(false);
   const generatedTracked = useRef(false);
@@ -94,9 +92,52 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
     track("email_opened", { lang: locale, target });
   }
 
-  const outcomeHref = contactEmail
-    ? `mailto:${contactEmail}?subject=${encodeURIComponent(t.whatNext.outcomeSubject)}&body=${encodeURIComponent(t.whatNext.outcomeBody)}`
+  // Only the company and the kind of problem go in this link, never the letter id.
+  const outcomeHref = `/outcome?c=${encodeURIComponent(packet.intake.platform)}&s=${encodeURIComponent(packet.intake.templateId)}`;
+  const steps = escalationSteps(packet);
+  const grievance = artifacts.grievanceLetter;
+  const grievanceTo = loadCompanyCatalog()[packet.intake.platform]?.grievanceEmail;
+  const grievanceMail = grievance
+    ? buildEmailLinks({ to: grievanceTo, subject: grievance.subject[locale], body: grievance.body[locale], fallbackBody: t.emailMailtoNote })
     : undefined;
+  const lastStep = steps[steps.length - 1];
+
+  function saveBlob(content: string, type: string, name: string) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadSchedule() {
+    const company = packet.intake.companyName ?? t.whatNext.companyFallback;
+    const events: { key: string; date: typeof steps[number]["date"]; title: string; description: string }[] = steps.map((step) => ({
+      key: step.id,
+      date: step.date,
+      title: `${t.grievance.steps[step.id]}: ${company}`,
+      description: t.grievance.note,
+    }));
+    if (lastStep) {
+      events.push({
+        key: "outcome",
+        date: addDaysToYMD(lastStep.date, 1),
+        title: t.whatNext.outcome,
+        description: `${window.location.origin}${outcomeHref}`,
+      });
+    }
+    saveBlob(buildScheduleIcs({ uid: packet.id, events, now: new Date() }), "text/calendar;charset=utf-8", `nyaypatra-dates-${filenameDate}.ics`);
+    track("reminder_downloaded", { all: true });
+  }
+
+  function datesWhatsappHref(): string {
+    const lines = steps.map((step) => `${format(step.date)}: ${t.grievance.steps[step.id]}`).join("\n");
+    const link = `${typeof window === "undefined" ? "" : window.location.origin}${outcomeHref}`;
+    return `https://wa.me/?text=${encodeURIComponent(fill(t.whatNext.shareDatesText, { lines, link }))}`;
+  }
 
   function downloadReminder() {
     const company = packet.intake.companyName ?? t.whatNext.companyFallback;
@@ -144,6 +185,7 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
         <TabsList aria-label={t.title}>
           <TabsTrigger value="whatsapp">{t.tabLabels.whatsapp}</TabsTrigger>
           <TabsTrigger value="email">{t.tabLabels.email}</TabsTrigger>
+          {grievance ? <TabsTrigger value="grievance">{t.tabLabels.grievance}</TabsTrigger> : null}
           <TabsTrigger value="portal">{t.tabLabels.portal}</TabsTrigger>
           <TabsTrigger value="file">{filingMessages[locale].tab}</TabsTrigger>
         </TabsList>
@@ -214,6 +256,51 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
           </Button>
         </TabsContent>
 
+        {grievance ? (
+          <TabsContent value="grievance" className="flex flex-col gap-6">
+            <section className="flex flex-col gap-3">
+              <h3 className="font-display text-xl font-extrabold tracking-tight">{t.grievance.title}</h3>
+              <p className="text-base font-medium">{t.grievance.intro}</p>
+              <h4 className="font-extrabold">{t.grievance.stepsTitle}</h4>
+              <ol role="list" className="flex flex-col gap-2">
+                {steps.map((step) => (
+                  <li key={step.id} className="text-base font-medium">
+                    <span className="font-extrabold">{format(step.date)}</span>: {t.grievance.steps[step.id]}
+                  </li>
+                ))}
+              </ol>
+              <p className="text-sm font-medium">{t.grievance.note}</p>
+            </section>
+            {languages.map((lang) => (
+              <div key={lang} className="flex flex-col gap-3">
+                <p className="text-sm font-extrabold">{t.language[lang]}</p>
+                <p className="-mb-2 text-sm font-extrabold">{t.subject}</p>
+                <pre lang={lang} className={`${box} bg-cream`}>{grievance.subject[lang]}</pre>
+                <p className="-mb-2 text-sm font-extrabold">{t.body}</p>
+                <pre lang={lang} className={`${box} bg-cream`}>{grievance.body[lang]}</pre>
+                <div className="flex flex-wrap gap-3">
+                  <CopyButton
+                    text={grievance.body[lang]}
+                    idleLabel={t.copy}
+                    doneLabel={t.copied}
+                    onCopied={() => track("copy_clicked", { tab: "grievance", lang })}
+                  />
+                  {lang === locale && grievanceMail ? (
+                    <EmailButtons
+                      links={grievanceMail}
+                      labels={{ app: t.emailOpen, gmail: t.emailGmail, outlook: t.emailOutlook }}
+                      onOpen={(target) => track("email_opened", { lang, target, tab: "grievance" })}
+                    />
+                  ) : null}
+                </div>
+                {lang === locale && grievanceTo ? (
+                  <p className="text-sm font-medium">{fill(t.emailRecipient, { address: grievanceTo })}</p>
+                ) : null}
+              </div>
+            ))}
+          </TabsContent>
+        ) : null}
+
         <TabsContent value="portal" className="flex flex-col gap-6">
           <section aria-label={t.portal} className="flex flex-col gap-3">
             <p className="text-base font-medium">{t.portalHelp}</p>
@@ -274,14 +361,23 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
             <Button variant="secondary" onClick={downloadReminder}>{t.whatNext.remind}</Button>
             <p className="text-sm font-medium">{t.whatNext.remindHint}</p>
           </div>
-          {outcomeHref ? (
+          {steps.length > 0 ? (
             <div className="flex flex-col items-start gap-1">
+              <Button variant="secondary" onClick={downloadSchedule}>{t.whatNext.remindAll}</Button>
+              <p className="text-sm font-medium">{t.whatNext.remindAllHint}</p>
               <Button asChild variant="secondary">
-                <a href={outcomeHref} onClick={() => track("outcome_link_clicked", {})}>{t.whatNext.outcome}</a>
+                <a href={datesWhatsappHref()} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_opened", { dates: true })}>
+                  {t.whatNext.shareDates}
+                </a>
               </Button>
-              <p className="text-sm font-medium">{t.whatNext.outcomeHint}</p>
             </div>
           ) : null}
+          <div className="flex flex-col items-start gap-1">
+            <Button asChild variant="secondary">
+              <a href={outcomeHref} onClick={() => track("outcome_link_clicked", {})}>{t.whatNext.outcome}</a>
+            </Button>
+            <p className="text-sm font-medium">{t.whatNext.outcomeHint}</p>
+          </div>
         </div>
       </section>
 

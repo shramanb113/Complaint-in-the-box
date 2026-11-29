@@ -12,6 +12,7 @@ import { REMEDY_TEXT } from "./remedyText";
 import { loadTemplateFile, fillSlots } from "./templateLoader";
 import { utrLine, UTR_BANK_MISSING, UTR_TOKEN } from "./utr";
 import { truncateGraphemes } from "./text";
+import { buildGrievanceLetter, hasGrievanceOfficerStep } from "./escalation";
 
 const WHATSAPP_MAX_CHARS = 700;
 const TRUNCATION_ELLIPSIS = "…";
@@ -264,6 +265,9 @@ export function generatePacket(intake: Intake, catalog: CompanyCatalog, now: Dat
       bankFields: bankFields(intake, deadline),
       portalLinks: intake.category === "upi" ? PORTAL_LINKS_UPI : PORTAL_LINKS_ECOM,
       nextSteps: nextSteps(intake),
+      ...(hasGrievanceOfficerStep(intake.category)
+        ? { grievanceLetter: buildGrievanceLetter(intake, catalog, deadline, now) }
+        : {}),
     },
   };
 }

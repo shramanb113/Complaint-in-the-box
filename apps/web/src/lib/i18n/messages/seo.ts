@@ -17,6 +17,15 @@ export interface SeoStrings {
     moreCompany: string;
     moreProblem: string;
     hubLink: string;
+    company: {
+      title: string;
+      legalName: string;
+      startHere: string;
+      grievanceOfficer: string;
+      grievancePage: string;
+      nch: string;
+      faqEmail: string;
+    };
   };
   problems: Record<TemplateId, { intro: string; ready: string[] }>;
 }
@@ -61,6 +70,15 @@ export const seoMessages = defineMessages<SeoStrings>(
       moreCompany: "Other problems with {platform}",
       moreProblem: "{problem} on other apps",
       hubLink: "See all problems",
+      company: {
+        title: "Where to send it at {platform}",
+        legalName: "Company",
+        startHere: "Start here",
+        grievanceOfficer: "Grievance Officer",
+        grievancePage: "Grievance page",
+        nch: "On the National Consumer Helpline, pick",
+        faqEmail: "You can also write to the Grievance Officer at {email}.",
+      },
     },
     problems: {
       ecom_wrong_item: {
@@ -154,6 +172,15 @@ export const seoMessages = defineMessages<SeoStrings>(
       moreCompany: "{platform} की दूसरी समस्याएँ",
       moreProblem: "दूसरे ऐप पर: {problem}",
       hubLink: "सभी समस्याएँ देखें",
+      company: {
+        title: "{platform} को कहाँ भेजें",
+        legalName: "कंपनी",
+        startHere: "यहाँ से शुरू करें",
+        grievanceOfficer: "शिकायत अधिकारी",
+        grievancePage: "शिकायत पृष्ठ",
+        nch: "राष्ट्रीय उपभोक्ता हेल्पलाइन पर चुनें",
+        faqEmail: "आप शिकायत अधिकारी को {email} पर भी लिख सकते हैं।",
+      },
     },
     problems: {
       ecom_wrong_item: {

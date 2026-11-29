@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { loadCompanyCatalog } from "@nyaypatra/core";
 import { Button, textLinkVariants } from "@nyaypatra/ui";
 import { JsonLd } from "@/components/json-ld";
 import { Kicker } from "@/components/kicker";
@@ -48,7 +49,15 @@ export default async function HelpPage({ params }: Props) {
   const values = { platform: name, problem: labels[found.templateId] };
   const heading = `${values.platform}: ${values.problem}`;
   const copy = t.problems[found.templateId];
+  const company = loadCompanyCatalog()[found.platform];
   const related = relatedPages(found);
+  const faq = t.page.faq.map((item) => {
+    const filled = { q: fill(item.q, values), a: fill(item.a, values) };
+    // The third answer is the "no reply" one: the place to name who receives the escalation.
+    return item === t.page.faq[2] && company?.grievanceEmail
+      ? { ...filled, a: `${filled.a} ${fill(t.page.company.faqEmail, { email: company.grievanceEmail })}` }
+      : filled;
+  });
   const base = siteUrl();
 
   return (
@@ -59,10 +68,10 @@ export default async function HelpPage({ params }: Props) {
           "@graph": [
             {
               "@type": "FAQPage",
-              mainEntity: t.page.faq.map((item) => ({
+              mainEntity: faq.map((item) => ({
                 "@type": "Question",
-                name: fill(item.q, values),
-                acceptedAnswer: { "@type": "Answer", text: fill(item.a, values) },
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
               })),
             },
             {
@@ -119,13 +128,47 @@ export default async function HelpPage({ params }: Props) {
         </ol>
       </section>
 
+      {company ? (
+        <section className="rounded-card border-[3px] border-ink p-5 shadow-hard">
+          <h2 className={sectionTitle}>{fill(t.page.company.title, values)}</h2>
+          <dl className="grid gap-2 text-base font-medium">
+            <div>
+              <dt className="font-extrabold">{t.page.company.legalName}</dt>
+              <dd>{company.legalName}</dd>
+            </div>
+            <div>
+              <dt className="font-extrabold">{t.page.company.startHere}</dt>
+              <dd>{company.chatHint}</dd>
+            </div>
+            {company.grievanceEmail ? (
+              <div>
+                <dt className="font-extrabold">{t.page.company.grievanceOfficer}</dt>
+                <dd>{company.grievanceEmail}</dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="font-extrabold">{t.page.company.grievancePage}</dt>
+              <dd className="break-all">
+                <a href={company.grievanceUrl} rel="nofollow noopener" className={textLinkVariants({ size: "sm" })}>
+                  {company.grievanceUrl}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-extrabold">{t.page.company.nch}</dt>
+              <dd>{company.nchCompanyHint}</dd>
+            </div>
+          </dl>
+        </section>
+      ) : null}
+
       <section>
         <h2 className={sectionTitle}>{t.page.faqTitle}</h2>
         <dl className="flex flex-col gap-4">
-          {t.page.faq.map((item) => (
+          {faq.map((item) => (
             <div key={item.q}>
-              <dt className="font-display text-lg font-extrabold tracking-tight">{fill(item.q, values)}</dt>
-              <dd className="text-base font-medium">{fill(item.a, values)}</dd>
+              <dt className="font-display text-lg font-extrabold tracking-tight">{item.q}</dt>
+              <dd className="text-base font-medium">{item.a}</dd>
             </div>
           ))}
         </dl>

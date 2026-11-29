@@ -85,5 +85,7 @@ export interface Packet {
     bankFields?: Record<string, string>;
     portalLinks: { label: string; href: string; help: string }[];
     nextSteps: { en: string[]; hi: string[] };
+    /** The Grievance Officer letter. Absent for UPI disputes and for letters saved before it existed. */
+    grievanceLetter?: { subject: { en: string; hi: string }; body: { en: string; hi: string } };
   };
 }

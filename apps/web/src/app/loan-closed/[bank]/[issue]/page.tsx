@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, textLinkVariants } from "@nyaypatra/ui";
+import { BankNodal } from "@/components/bank-nodal";
 import { JsonLd } from "@/components/json-ld";
 import { Kicker } from "@/components/kicker";
 import { fill } from "@/lib/i18n/define";
@@ -74,6 +75,8 @@ export default async function LoanBankPage({ params }: Props) {
         {page.bank.kind !== "commercial" ? <p className="mt-3 text-sm font-medium">{t.result.notChecked}</p> : null}
         <p className="mt-3 text-sm font-medium">{t.result.source}</p>
       </section>
+
+      <BankNodal bank={page.bank} title={fill(t.page.nodalTitle, values)} body={t.page.nodalBody} />
 
       <nav aria-label={t.page.all} className="flex flex-col gap-6">
         <div>

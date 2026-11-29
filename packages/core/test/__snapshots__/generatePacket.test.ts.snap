@@ -43,6 +43,52 @@ Regards,
     "en": "Wrong item received — Order OD123, resolution requested by 22 Sep 2026",
     "hi": "गलत सामान प्राप्त हुआ — ऑर्डर OD123, 22 सितंबर 2026 तक समाधान का अनुरोध",
   },
+  "grievanceLetter": {
+    "body": {
+      "en": "To,
+The Grievance Officer, Flipkart Internet Private Limited
+
+I am writing to you under Rule 4(5) of the Consumer Protection (E-Commerce) Rules, 2020.
+
+Order ID: OD123
+Amount: ₹2,499, paid on 10 Sep 2026
+
+On 15 Sep 2026 I complained to you through the app and gave you until 22 Sep 2026 to fix this. It is still not fixed.
+
+What happened: wrong mixer, cracked blade
+
+What I ask: pickup of the wrong item and a full refund to the original payment mode
+
+The Rules require you to acknowledge this complaint within 48 hours and resolve it within one month. Please reply with a complaint reference number.
+
+If it is not resolved, I will take it to the National Consumer Helpline (1915) and, if needed, to the Consumer Commission under the Consumer Protection Act, 2019.
+
+[Your name]",
+      "hi": "सेवा में,
+शिकायत अधिकारी, Flipkart Internet Private Limited
+
+मैं उपभोक्ता संरक्षण (ई-कॉमर्स) नियम, 2020 के नियम 4(5) के तहत आपको यह पत्र लिख रहा/रही हूँ।
+
+ऑर्डर ID: OD123
+राशि: ₹2,499, भुगतान की तारीख़: 10 सितंबर 2026
+
+15 सितंबर 2026 को मैंने ऐप के ज़रिए आपसे शिकायत की थी और 22 सितंबर 2026 तक समाधान का समय दिया था। समस्या अब भी हल नहीं हुई है।
+
+क्या हुआ: wrong mixer, cracked blade
+
+मेरी माँग: गलत सामान की पिकअप और मूल भुगतान माध्यम में पूरा रिफंड
+
+नियमों के अनुसार आपको 48 घंटे में शिकायत की पावती देनी है और एक महीने में उसका समाधान करना है। कृपया शिकायत संदर्भ संख्या के साथ जवाब दें।
+
+समाधान न हुआ तो मैं राष्ट्रीय उपभोक्ता हेल्पलाइन (1915) और ज़रूरत पड़ने पर उपभोक्ता संरक्षण अधिनियम, 2019 के तहत उपभोक्ता आयोग जाऊँगा/जाऊँगी।
+
+[आपका नाम]",
+    },
+    "subject": {
+      "en": "Grievance under E-Commerce Rules 2020: order OD123, ₹2,499",
+      "hi": "ई-कॉमर्स नियम 2020 के तहत शिकायत: ऑर्डर OD123, ₹2,499",
+    },
+  },
   "nchFields": {
     "Amount (INR)": "₹2,499",
     "Company / Platform Name": "Flipkart Internet Private Limited",

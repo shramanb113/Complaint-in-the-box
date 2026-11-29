@@ -28,6 +28,16 @@ export {
 } from "./dates";
 export { formatInr, formatInrNumber } from "./money";
 export { packetDeadline } from "./packetDeadline";
+export {
+  buildGrievanceLetter,
+  escalationSteps,
+  hasGrievanceOfficerStep,
+  GRIEVANCE_ACK_DAYS,
+  GRIEVANCE_RESOLVE_DAYS,
+  type EscalationStep,
+  type EscalationStepId,
+  type GrievanceLetter,
+} from "./escalation";
 export type {
   Locale,
   Category,

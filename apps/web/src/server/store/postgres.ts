@@ -3,11 +3,13 @@ import "server-only";
 import { and, eq, gt, lte, lt, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import type { Packet } from "@nyaypatra/core";
+import type { Outcome } from "../outcomes";
 import * as schema from "./db-schema";
 import {
   packetExpiresAt,
   RATE_WINDOW_MS,
   windowStart,
+  type OutcomeStore,
   type PacketStore,
   type RateLimiter,
   type RateLimitResult,
@@ -51,6 +53,21 @@ export class PostgresPacketStore implements PacketStore {
       .where(lte(schema.packets.expiresAt, now))
       .returning({ id: schema.packets.id });
     return rows.length;
+  }
+}
+
+export class PostgresOutcomeStore implements OutcomeStore {
+  constructor(private readonly db: Db) {}
+
+  async save(outcome: Outcome): Promise<void> {
+    await this.db.insert(schema.outcomes).values({
+      company: outcome.company,
+      situation: outcome.situation,
+      result: outcome.result,
+      step: outcome.step,
+      amountBand: outcome.amountBand,
+      reportedAt: outcome.reportedAt,
+    });
   }
 }
 

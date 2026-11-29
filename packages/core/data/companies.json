@@ -1,7 +1,7 @@
 {
   "flipkart": {
     "legalName": "Flipkart Internet Private Limited",
-    "grievanceUrl": "https://www.flipkart.com/helpcentre",
+    "grievanceUrl": "https://www.flipkart.com/pages/grievance-redressal-mechanism",
     "nchCompanyHint": "Flipkart",
     "chatHint": "Use in-app chat → Help Centre",
     "grievanceEmail": "grievance.officer@flipkart.com"
@@ -10,65 +10,74 @@
     "legalName": "Google Pay",
     "grievanceUrl": "https://support.google.com/pay/india/",
     "nchCompanyHint": "Google Pay",
-    "chatHint": "Use in-app Help → Get support"
+    "chatHint": "Use in-app Help → Get support",
+    "grievanceEmail": "nodal-gpay@google.com"
   },
   "swiggy": {
-    "legalName": "Bundl Technologies Private Limited (Swiggy)",
+    "legalName": "Swiggy Limited (formerly Bundl Technologies Private Limited)",
     "grievanceUrl": "https://www.swiggy.com/help",
     "nchCompanyHint": "Swiggy",
-    "chatHint": "Use in-app Help → Order Issues"
+    "chatHint": "Use in-app Help → Order Issues",
+    "grievanceEmail": "grievances@swiggy.in"
   },
   "zomato": {
-    "legalName": "Zomato Limited",
-    "grievanceUrl": "https://www.zomato.com/help",
+    "legalName": "Eternal Limited (formerly Zomato Limited)",
+    "grievanceUrl": "https://www.zomato.com/policies/terms-of-service/",
     "nchCompanyHint": "Zomato",
-    "chatHint": "Use in-app Help → Order Issues"
+    "chatHint": "Use in-app Help → Order Issues",
+    "grievanceEmail": "grievance@zomato.com"
   },
   "zepto": {
-    "legalName": "Kiranakart Technologies Private Limited (Zepto)",
-    "grievanceUrl": "https://www.zeptonow.com/support",
+    "legalName": "Zepto Marketplace Private Limited",
+    "grievanceUrl": "https://www.zeptonow.com/terms-of-service",
     "nchCompanyHint": "Zepto",
-    "chatHint": "Use in-app Help → Order Issues"
+    "chatHint": "Use in-app Help → Order Issues",
+    "grievanceEmail": "grievances@zepto.com"
   },
   "amazon": {
-    "legalName": "Amazon",
-    "grievanceUrl": "https://www.amazon.in/",
+    "legalName": "Amazon Seller Services Private Limited",
+    "grievanceUrl": "https://www.amazon.in/gp/help/customer/display.html?nodeId=200545940",
     "nchCompanyHint": "Amazon",
-    "chatHint": "Use in-app Help → Contact us"
+    "chatHint": "Use in-app Help → Contact us",
+    "grievanceEmail": "grievance-officer@amazon.in"
   },
   "meesho": {
-    "legalName": "Meesho",
-    "grievanceUrl": "https://www.meesho.com/",
+    "legalName": "Meesho Limited (formerly Fashnear Technologies Private Limited)",
+    "grievanceUrl": "https://www.meesho.com/terms-conditions",
     "nchCompanyHint": "Meesho",
-    "chatHint": "Use in-app Help → Contact us"
+    "chatHint": "Use in-app Help → Contact us",
+    "grievanceEmail": "legalsupport@meesho.com"
   },
   "myntra": {
-    "legalName": "Myntra",
-    "grievanceUrl": "https://www.myntra.com/",
+    "legalName": "Myntra Designs Private Limited",
+    "grievanceUrl": "https://www.myntra.com/grievanceredressal",
     "nchCompanyHint": "Myntra",
-    "chatHint": "Use in-app Help → Contact us"
+    "chatHint": "Use in-app Help → Contact us",
+    "grievanceEmail": "customergrievance@myntra.com"
   },
   "ajio": {
-    "legalName": "Ajio",
-    "grievanceUrl": "https://www.ajio.com/",
+    "legalName": "Reliance Retail Limited (AJIO)",
+    "grievanceUrl": "https://www.ajio.com/deliverypolicy",
     "nchCompanyHint": "Ajio",
-    "chatHint": "Use in-app Help → Contact us"
+    "chatHint": "Use in-app Help → Contact us",
+    "grievanceEmail": "grievance.officer@ajio.com"
   },
   "blinkit": {
-    "legalName": "Blinkit",
-    "grievanceUrl": "https://blinkit.com/",
+    "legalName": "Blink Commerce Private Limited",
+    "grievanceUrl": "https://blinkit.com/terms",
     "nchCompanyHint": "Blinkit",
-    "chatHint": "Use in-app Help → Order Issues"
+    "chatHint": "Use in-app Help → Order Issues",
+    "grievanceEmail": "grievance.officer@blinkit.com"
   },
   "phonepe": {
     "legalName": "PhonePe",
-    "grievanceUrl": "https://www.phonepe.com/",
+    "grievanceUrl": "https://grievance.phonepe.com/",
     "nchCompanyHint": "PhonePe",
     "chatHint": "Use in-app Help → Contact support"
   },
   "paytm": {
-    "legalName": "Paytm",
-    "grievanceUrl": "https://paytm.com/",
+    "legalName": "One97 Communications Limited (Paytm)",
+    "grievanceUrl": "https://paytm.com/company/grievance",
     "nchCompanyHint": "Paytm",
     "chatHint": "Use in-app Help → Contact support"
   }

@@ -87,6 +87,8 @@ export interface FraudStrings {
     otherTypes: string;
     otherBanks: string;
     allBanks: string;
+    nodalTitle: string;
+    nodalBody: string;
   };
   hub: { title: string; intro: string };
   home: { title: string; body: string; cta: string };
@@ -235,6 +237,8 @@ export const fraudMessages = defineMessages<FraudStrings>(
       otherTypes: "Other kinds of fraud at {bank}",
       otherBanks: "{type} at other banks",
       allBanks: "All banks",
+      nodalTitle: "Write to {bank}'s nodal officer",
+      nodalBody: "If the branch or helpline does not fix it, send your letter to the bank's nodal officer at the address below, taken from the bank's own website.",
     },
     hub: {
       title: "Bank fraud: pick your bank",
@@ -388,6 +392,8 @@ export const fraudMessages = defineMessages<FraudStrings>(
       otherTypes: "{bank} में दूसरी तरह की धोखाधड़ी",
       otherBanks: "दूसरे बैंकों में {type}",
       allBanks: "सभी बैंक",
+      nodalTitle: "{bank} के नोडल अधिकारी को लिखें",
+      nodalBody: "शाखा या हेल्पलाइन से हल न निकले तो अपना पत्र नीचे दिए पते पर बैंक के नोडल अधिकारी को भेजें। यह पता बैंक की अपनी वेबसाइट से लिया गया है।",
     },
     hub: {
       title: "बैंक धोखाधड़ी: अपना बैंक चुनें",

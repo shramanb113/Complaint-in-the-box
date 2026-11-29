@@ -1,4 +1,5 @@
 import type { Packet } from "@nyaypatra/core";
+import type { Outcome } from "../outcomes";
 
 /**
  * How long a saved letter link works (spec §5). One constant, so retention can change in one place.
@@ -20,6 +21,10 @@ export interface PacketStore {
   delete(id: string): Promise<boolean>;
   /** Deletes expired packets and returns how many. */
   deleteExpired(now?: Date): Promise<number>;
+}
+
+export interface OutcomeStore {
+  save(outcome: Outcome): Promise<void>;
 }
 
 export const RATE_WINDOW_MS = 3_600_000;

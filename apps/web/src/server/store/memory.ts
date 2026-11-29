@@ -1,10 +1,12 @@
 import "server-only";
 
 import type { Packet } from "@nyaypatra/core";
+import type { Outcome } from "../outcomes";
 import {
   packetExpiresAt,
   RATE_WINDOW_MS,
   windowStart,
+  type OutcomeStore,
   type PacketStore,
   type RateLimiter,
   type RateLimitResult,
@@ -38,6 +40,14 @@ export class InMemoryPacketStore implements PacketStore {
       }
     }
     return removed;
+  }
+}
+
+export class InMemoryOutcomeStore implements OutcomeStore {
+  readonly rows: Outcome[] = [];
+
+  async save(outcome: Outcome): Promise<void> {
+    this.rows.push({ ...outcome });
   }
 }
 

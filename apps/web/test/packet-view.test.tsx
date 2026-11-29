@@ -195,12 +195,11 @@ describe("PacketView", () => {
     click.mockRestore();
   });
 
-  it("shows the 'tell us how it went' link only when a contact email is set", () => {
-    const { rerender } = render(<PacketView packet={upiPacket()} locale="en" strings={packetMessages.en} isNew />);
-    expect(screen.queryByRole("link", { name: packetMessages.en.whatNext.outcome })).toBeNull();
-    rerender(<PacketView packet={upiPacket()} locale="en" strings={packetMessages.en} isNew contactEmail="help@example.com" />);
+  it("links to the anonymous outcome page with only the company and the kind of problem", () => {
+    render(<PacketView packet={upiPacket()} locale="en" strings={packetMessages.en} isNew />);
     const link = screen.getByRole("link", { name: packetMessages.en.whatNext.outcome });
-    expect(link.getAttribute("href")).toMatch(/^mailto:help@example\.com\?subject=/);
-    expect(decodeURIComponent(link.getAttribute("href")!)).not.toContain(upiPacket().id);
+    const href = link.getAttribute("href")!;
+    expect(href).toMatch(/^\/outcome\?c=[a-z]+&s=[a-z_]+$/);
+    expect(decodeURIComponent(href)).not.toContain(upiPacket().id);
   });
 });

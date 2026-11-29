@@ -75,6 +75,8 @@ export interface LoanStrings {
     cta: string;
     otherIssues: string;
     otherBanks: string;
+    nodalTitle: string;
+    nodalBody: string;
     all: string;
   };
   home: { title: string; body: string; cta: string };
@@ -181,6 +183,8 @@ export const loanMessages = defineMessages<LoanStrings>(
       cta: "Count what I am owed",
       otherIssues: "Other loan problems at {bank}",
       otherBanks: "The same problem at other banks",
+      nodalTitle: "Write to {bank}'s nodal officer",
+      nodalBody: "If the branch or helpline does not fix it, send your letter to the bank's nodal officer at the address below, taken from the bank's own website.",
       all: "All banks",
     },
     home: {
@@ -289,6 +293,8 @@ export const loanMessages = defineMessages<LoanStrings>(
       cta: "मेरा बकाया गिनें",
       otherIssues: "{bank} में लोन की दूसरी समस्याएँ",
       otherBanks: "दूसरे बैंकों में यही समस्या",
+      nodalTitle: "{bank} के नोडल अधिकारी को लिखें",
+      nodalBody: "शाखा या हेल्पलाइन से हल न निकले तो अपना पत्र नीचे दिए पते पर बैंक के नोडल अधिकारी को भेजें। यह पता बैंक की अपनी वेबसाइट से लिया गया है।",
       all: "सभी बैंक",
     },
     home: {
