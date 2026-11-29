@@ -1,0 +1,83 @@
+74 urls
+hi/blog 10
+ 1
+complaint/banking 1
+complaint/insurance 1
+complaint/ecommerce 1
+complaint/telecom 1
+complaint/realestate 1
+complaint/healthcare 1
+complaint/electricity 1
+complaint/travel 1
+complaint/loan 1
+complaint/automobile 1
+complaint/education 1
+complaint/other 1
+complaint/food 1
+complaint/fraud 1
+complaint/electronics 1
+complaint/subscriptions 1
+complaint/railway 1
+complaint/cab 1
+complaint/homeservices 1
+complaint/movers 1
+rti 1
+legal-notice/cheque-bounce 1
+tools/consumer-court-fee-calculator 1
+blog 1
+blog/warranty-claim-reject-service-centre-complaint-notice-format-2026 1
+blog/fake-upi-payment-screenshot-scam-kya-kare-2026 1
+blog/rti-first-appeal-kaise-kare-jawab-nahi-aaya-sample-format-2026 1
+blog/cheque-bounce-memo-reason-code-section-138-case-banta-hai-2026 1
+blog/flight-cancel-overbooking-delay-dgca-compensation-kitna-milega-2026 1
+blog/msedcl-rti-application-bill-meter-complaint-record-kaise-nikale-2026 1
+blog/atm-upi-transaction-fail-paise-kat-gaye-refund-compensation-2026 1
+blog/company-ka-cheque-bounce-director-section-141-notice-case-2026 1
+blog/kharab-expired-khana-fssai-complaint-kaise-kare-2026 1
+blog/railmadad-complaint-ka-jawab-nahi-aaya-rti-se-status-kaise-nikale-2026 1
+blog/bike-car-complaint-letter-format-consumer-court-2026 1
+blog/jio-appellate-authority-complaint-docket-number-trai-2026 1
+blog/loan-app-harassment-complaint-kaise-kare-2026 1
+blog/irctc-me-shikayat-kaise-kare-railmadad-tdr-refund-2026 1
+
+SAMPLE
+https://www.nyaykar.in/
+https://www.nyaykar.in/complaint/banking
+https://www.nyaykar.in/complaint/insurance
+https://www.nyaykar.in/complaint/ecommerce
+https://www.nyaykar.in/complaint/telecom
+https://www.nyaykar.in/complaint/realestate
+https://www.nyaykar.in/complaint/healthcare
+https://www.nyaykar.in/complaint/electricity
+https://www.nyaykar.in/complaint/travel
+https://www.nyaykar.in/complaint/loan
+https://www.nyaykar.in/complaint/automobile
+https://www.nyaykar.in/complaint/education
+https://www.nyaykar.in/complaint/other
+https://www.nyaykar.in/complaint/food
+https://www.nyaykar.in/complaint/fraud
+https://www.nyaykar.in/complaint/electronics
+https://www.nyaykar.in/complaint/subscriptions
+https://www.nyaykar.in/complaint/railway
+https://www.nyaykar.in/complaint/cab
+https://www.nyaykar.in/complaint/homeservices
+https://www.nyaykar.in/complaint/movers
+https://www.nyaykar.in/rti
+https://www.nyaykar.in/legal-notice/cheque-bounce
+https://www.nyaykar.in/tools/consumer-court-fee-calculator
+https://www.nyaykar.in/blog
+https://www.nyaykar.in/blog/warranty-claim-reject-service-centre-complaint-notice-format-2026
+https://www.nyaykar.in/blog/fake-upi-payment-screenshot-scam-kya-kare-2026
+https://www.nyaykar.in/blog/rti-first-appeal-kaise-kare-jawab-nahi-aaya-sample-format-2026
+https://www.nyaykar.in/blog/cheque-bounce-memo-reason-code-section-138-case-banta-hai-2026
+https://www.nyaykar.in/blog/flight-cancel-overbooking-delay-dgca-compensation-kitna-milega-2026
+https://www.nyaykar.in/blog/msedcl-rti-application-bill-meter-complaint-record-kaise-nikale-2026
+https://www.nyaykar.in/blog/atm-upi-transaction-fail-paise-kat-gaye-refund-compensation-2026
+https://www.nyaykar.in/blog/company-ka-cheque-bounce-director-section-141-notice-case-2026
+https://www.nyaykar.in/blog/kharab-expired-khana-fssai-complaint-kaise-kare-2026
+https://www.nyaykar.in/blog/railmadad-complaint-ka-jawab-nahi-aaya-rti-se-status-kaise-nikale-2026
+https://www.nyaykar.in/blog/bike-car-complaint-letter-format-consumer-court-2026
+https://www.nyaykar.in/blog/jio-appellate-authority-complaint-docket-number-trai-2026
+https://www.nyaykar.in/blog/loan-app-harassment-complaint-kaise-kare-2026
+https://www.nyaykar.in/blog/irctc-me-shikayat-kaise-kare-railmadad-tdr-refund-2026
+https://www.nyaykar.in/blog/dgca-complaint-email-airsewa-portal-flight-refund-2026

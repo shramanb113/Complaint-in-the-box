@@ -106,7 +106,7 @@ export const airlineMessages = defineMessages<AirlineStrings>(
       letter: "Your letter to the airline's Nodal Officer",
       copy: "Copy letter",
       copied: "Copied ✓",
-      source: "Source: DGCA, CAR Section 3, Series M, Part II (refunds) and Part IV Rev. 4, effective 15 Feb 2023 (denied boarding, cancellation).",
+      source: "Source: DGCA, CAR Section 3, Series M, Part II Rev. 3, effective 26 Mar 2026 (refunds) and Part IV Rev. 4, effective 15 Feb 2023 (denied boarding, cancellation).",
       notAdvice: "This applies the DGCA's published rules to the facts you enter. It is not legal advice, and the airline may disagree. Check the rules on dgca.gov.in if the amount is large.",
     },
   },
@@ -167,7 +167,7 @@ export const airlineMessages = defineMessages<AirlineStrings>(
       letter: "एयरलाइन के नोडल अधिकारी को आपका पत्र",
       copy: "पत्र कॉपी करें",
       copied: "कॉपी हो गया ✓",
-      source: "स्रोत: DGCA, CAR सेक्शन 3, सीरीज़ M, भाग II (रिफंड) और भाग IV रेव. 4, 15 फ़रवरी 2023 से लागू (बोर्डिंग से मना, रद्द उड़ान)।",
+      source: "स्रोत: DGCA, CAR सेक्शन 3, सीरीज़ M, भाग II रेव. 3, 26 मार्च 2026 से लागू (रिफंड) और भाग IV रेव. 4, 15 फ़रवरी 2023 से लागू (बोर्डिंग से मना, रद्द उड़ान)।",
       notAdvice: "यह DGCA के प्रकाशित नियम आपके भरे तथ्यों पर लागू करता है। यह क़ानूनी सलाह नहीं है, और एयरलाइन असहमत हो सकती है। रक़म बड़ी हो तो dgca.gov.in पर नियम जाँच लें।",
     },
   }

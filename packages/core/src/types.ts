@@ -68,6 +68,11 @@ export interface CompanyInfo {
    * published page: a wrong recipient silently loses the complaint, so an empty one is better than a guess.
    */
   grievanceEmail?: string;
+  /**
+   * The escalation levels the company itself publishes, in order, as short English lines. Only filled from the
+   * company's own grievance page, so each company's page can say something true that differs from the others.
+   */
+  escalation?: string[];
 }
 
 /** Every platform except "other" has an entry, so a lookup can be undefined. */

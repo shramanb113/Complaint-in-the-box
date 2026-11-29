@@ -12,7 +12,7 @@ export function middleware(request: NextRequest) {
   const isProd = process.env.NODE_ENV === "production";
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'wasm-unsafe-eval' 'nonce-${nonce}'${isProd ? " 'strict-dynamic'" : " 'unsafe-eval'"}`,
+    `script-src 'self'${request.nextUrl.pathname.startsWith("/packet/") ? " 'wasm-unsafe-eval'" : ""} 'nonce-${nonce}'${isProd ? " 'strict-dynamic'" : " 'unsafe-eval'"}`,
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",

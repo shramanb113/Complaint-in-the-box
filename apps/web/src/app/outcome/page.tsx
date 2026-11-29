@@ -36,7 +36,7 @@ export default async function OutcomePage({ searchParams }: Props) {
 
   const company = c && Object.hasOwn(PLATFORM_NAMES, c) ? c : "";
   const situation = s ?? "";
-  const message = error === "limit" ? t.errors.limit : error === "save" ? t.errors.save : error ? t.errors.invalid : null;
+  const message = error === "limit" ? t.errors.limit : error === "save" ? t.errors.save : error === "missing" ? t.errors.missing : error ? t.errors.invalid : null;
 
   return (
     <form action={reportOutcome} className="mx-auto flex max-w-xl flex-col gap-6">

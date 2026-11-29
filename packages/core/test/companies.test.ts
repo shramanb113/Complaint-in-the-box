@@ -24,6 +24,15 @@ describe("loadCompanyCatalog", () => {
     expect(entryFor("zepto").legalName).toBe("Zepto Marketplace Private Limited");
   });
 
+  it("lists the escalation levels each payment app publishes on its own grievance page", () => {
+    const phonepe = entryFor("phonepe").escalation ?? [];
+    expect(phonepe).toHaveLength(3);
+    expect(phonepe[2]).toContain("pno@phonepe.com");
+    const paytm = entryFor("paytm").escalation ?? [];
+    expect(paytm).toHaveLength(2);
+    expect(paytm[1]).toContain("wecare@paytm.com");
+  });
+
   it("has no entry for 'other' (the type says so: a lookup is possibly undefined)", () => {
     expect(loadCompanyCatalog()["other"]).toBeUndefined();
   });

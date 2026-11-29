@@ -24,6 +24,7 @@ export interface SeoStrings {
       grievanceOfficer: string;
       grievancePage: string;
       nch: string;
+      escalation: string;
       faqEmail: string;
     };
   };
@@ -77,6 +78,7 @@ export const seoMessages = defineMessages<SeoStrings>(
         grievanceOfficer: "Grievance Officer",
         grievancePage: "Grievance page",
         nch: "On the National Consumer Helpline, pick",
+        escalation: "{platform}'s own escalation steps",
         faqEmail: "You can also write to the Grievance Officer at {email}.",
       },
     },
@@ -179,6 +181,7 @@ export const seoMessages = defineMessages<SeoStrings>(
         grievanceOfficer: "शिकायत अधिकारी",
         grievancePage: "शिकायत पृष्ठ",
         nch: "राष्ट्रीय उपभोक्ता हेल्पलाइन पर चुनें",
+        escalation: "{platform} के अपने शिकायत स्तर",
         faqEmail: "आप शिकायत अधिकारी को {email} पर भी लिख सकते हैं।",
       },
     },

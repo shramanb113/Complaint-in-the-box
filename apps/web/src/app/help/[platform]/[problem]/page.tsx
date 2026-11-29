@@ -185,6 +185,20 @@ export default async function HelpPage({ params }: Props) {
                 </a>
               </dd>
             </div>
+            {company.escalation?.length ? (
+              <div>
+                <dt className="font-extrabold">{fill(t.page.company.escalation, values)}</dt>
+                <dd>
+                  <ol className="list-decimal space-y-1 pl-5">
+                    {company.escalation.map((step) => (
+                      <li key={step} lang="en">
+                        {step}
+                      </li>
+                    ))}
+                  </ol>
+                </dd>
+              </div>
+            ) : null}
             <div>
               <dt className="font-extrabold">{t.page.company.nch}</dt>
               <dd>{company.nchCompanyHint}</dd>

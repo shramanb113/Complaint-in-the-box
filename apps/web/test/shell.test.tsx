@@ -32,7 +32,7 @@ describe("SiteFooter", () => {
     expect(screen.queryByText(shellMessages.en.footer.disclaimer)).toBeNull();
   });
 
-  it("has a labelled navigation with the eight site links", () => {
+  it("has a labelled navigation with the nine site links", () => {
     render(<SiteFooter locale="en" />);
     const nav = screen.getByRole("navigation", { name: shellMessages.en.footer.navLabel });
     const links = within(nav).getAllByRole("link");
@@ -42,6 +42,7 @@ describe("SiteFooter", () => {
       "/fraud",
       "/loan-closed",
       "/airline",
+      "/failed-transaction",
       "/legal/disclaimer",
       "/legal/privacy",
       "/legal/terms",

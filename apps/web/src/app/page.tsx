@@ -12,6 +12,7 @@ import { fraudMessages } from "@/lib/i18n/messages/fraud";
 import { loanMessages } from "@/lib/i18n/messages/loans";
 import Link from "next/link";
 import { airlineMessages } from "@/lib/i18n/messages/airline";
+import { failedMessages } from "@/lib/i18n/messages/failed-transaction";
 import { buildSampleLetter } from "@/lib/sample-packet";
 
 // Staggered page-load entrance; the global reduced-motion rule flattens it to nothing.
@@ -27,15 +28,17 @@ export default async function HomePage() {
   const fraud = fraudMessages[locale].home;
   const loan = loanMessages[locale].home;
   const airline = airlineMessages[locale].home;
+  const failed = failedMessages[locale].home;
 
   return (
     <div className="flex flex-col gap-16">
       <TrackOnMount event="landing_view" />
-      <div className="-mb-8 grid gap-3 md:grid-cols-3">
+      <div className="-mb-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         {[
           { href: "/fraud", ...fraud },
           { href: "/loan-closed", ...loan },
           { href: "/airline", ...airline },
+          { href: "/failed-transaction", ...failed },
         ].map((item) => (
           <Link
             key={item.href}

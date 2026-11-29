@@ -46,19 +46,19 @@ export function buildAirlineLetter(
       facts.paidBy === "card"
         ? ["credit or debit card payments must be refunded within 7 days of cancellation"]
         : facts.paidBy === "agent"
-          ? ["tickets bought through a travel agent or portal must be refunded within 21 working days, and the airline is responsible because the agent is its appointed representative"]
+          ? ["tickets bought through a travel agent or portal must be refunded within 14 working days, and the airline is responsible because the agent is its appointed representative"]
           : ["cash payments must be refunded immediately"];
     return {
       en: [
         ...headEn,
-        `Under ${PART_II}, para 3, ${timing[0]}. My ticket was cancelled on ${formatYMDEn(ymdFromISODate(facts.cancelledOn))}, so the refund was due by ${dueEn}. It has not reached me.`,
+        `Under ${PART_II}, para 3, ${timing[0]}. My ticket was cancelled on ${formatYMDEn(ymdFromISODate(facts.cancelledOn))}, so the refund was due on or about ${dueEn}. It has not reached me.`,
         "",
         "I ask for the full refund to my original mode of payment, with all taxes and fees. A refund held as a credit shell is the passenger's choice under para 3(f), and I do not accept one.",
         ...tailEn,
       ].join("\n"),
       hi: [
         ...headHi,
-        `${PART_II}, पैरा 3 के अनुसार ${facts.paidBy === "card" ? "कार्ड से भुगतान का रिफंड रद्द होने के 7 दिन के भीतर" : facts.paidBy === "agent" ? "ट्रैवल एजेंट या पोर्टल से ख़रीदे टिकट का रिफंड 21 कार्य-दिवस के भीतर, और इसकी ज़िम्मेदारी एयरलाइन की है" : "नकद भुगतान का रिफंड तुरंत"} होना चाहिए। मेरा टिकट ${formatYMDHi(ymdFromISODate(facts.cancelledOn))} को रद्द हुआ था, इसलिए रिफंड ${dueHi} तक देय था। वह मुझे नहीं मिला।`,
+        `${PART_II}, पैरा 3 के अनुसार ${facts.paidBy === "card" ? "कार्ड से भुगतान का रिफंड रद्द होने के 7 दिन के भीतर" : facts.paidBy === "agent" ? "ट्रैवल एजेंट या पोर्टल से ख़रीदे टिकट का रिफंड 14 कार्य-दिवस के भीतर, और इसकी ज़िम्मेदारी एयरलाइन की है" : "नकद भुगतान का रिफंड तुरंत"} होना चाहिए। मेरा टिकट ${formatYMDHi(ymdFromISODate(facts.cancelledOn))} को रद्द हुआ था, इसलिए रिफंड ${dueHi} के आसपास देय था। वह मुझे नहीं मिला।`,
         "",
         "मैं सभी कर और शुल्क सहित पूरा रिफंड अपने भुगतान के मूल तरीक़े में माँगता/माँगती हूँ। पैरा 3(f) के अनुसार क्रेडिट शेल रखना यात्री की पसंद है, और मैं उसे स्वीकार नहीं करता/करती।",
         ...tailHi,

@@ -14,9 +14,9 @@ describe("refund deadline (CAR Section 3 Series M Part II, para 3)", () => {
     });
   });
 
-  it("is 21 working days when a travel agent or portal sold the ticket, and the airline still owes it", () => {
-    const result = assessAirline({ kind: "refund", paidBy: "agent", cancelledOn: "2026-11-02", today: "2026-12-04" });
-    expect(result).toMatchObject({ dueOn: "2026-12-01", overdueDays: 3, airlineOwes: true });
+  it("is 14 working days when a travel agent or portal sold the ticket (Part II Rev. 3, effective 26 Mar 2026), and the airline still owes it", () => {
+    const result = assessAirline({ kind: "refund", paidBy: "agent", cancelledOn: "2026-11-02", today: "2026-11-25" });
+    expect(result).toMatchObject({ dueOn: "2026-11-20", overdueDays: 5, airlineOwes: true });
   });
 
   it("counts days overdue from the due date, not before it", () => {

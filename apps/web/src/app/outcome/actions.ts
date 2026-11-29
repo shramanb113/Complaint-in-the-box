@@ -13,6 +13,7 @@ import { getServices } from "@/server/services";
  * person or their letter is read from the form or kept.
  */
 export async function reportOutcome(formData: FormData): Promise<void> {
+  if (!formData.get("company") || !formData.get("situation")) redirect("/outcome?error=missing");
   const parsed = parseOutcome(
     {
       company: formData.get("company"),

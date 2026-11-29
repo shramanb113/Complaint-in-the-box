@@ -2,12 +2,14 @@ import { addDaysToYMD, ymdFromISODate, ymdToIsoDate } from "./dates";
 
 /**
  * DGCA passenger rules, read from the DGCA's own published text:
- *  - CAR Section 3, Series M, Part II (refund of airline tickets), para 3
+ *  - CAR Section 3, Series M, Part II, Rev. 3 dated 24 Feb 2026, effective 26 Mar 2026 (refund of airline tickets), para 3.
+ *    Read from a copy of the DGCA document that carries the DGCA header; the copy on dgca.gov.in is still the older text
+ *    (21 working days), so confirm this on dgca.gov.in when you can.
  *  - CAR Section 3, Series M, Part IV, Rev. 4 dated 25 Jan 2023, effective 15 Feb 2023 (denied boarding, cancellation)
  * Dates are ISO strings (YYYY-MM-DD) and amounts are whole rupees.
  */
 export const REFUND_CARD_DAYS = 7;
-export const REFUND_AGENT_WORKING_DAYS = 21;
+export const REFUND_AGENT_WORKING_DAYS = 14;
 const TWO_WEEKS_HOURS = 14 * 24;
 
 export type AirlineFacts =

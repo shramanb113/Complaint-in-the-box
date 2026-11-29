@@ -73,12 +73,21 @@
     "legalName": "PhonePe",
     "grievanceUrl": "https://grievance.phonepe.com/",
     "nchCompanyHint": "PhonePe",
-    "chatHint": "Use in-app Help → Contact support"
+    "chatHint": "Use in-app Help → Contact support",
+    "escalation": [
+      "Level 1: in-app Help. PhonePe aims to reply within 24 hours.",
+      "Level 2: the grievance desk at grievance.phonepe.com. First reply within 24 hours, and PhonePe aims to resolve in 7 business days.",
+      "Level 3: the Nodal Officer at pno@phonepe.com (Monday to Friday, 10 am to 7 pm)."
+    ]
   },
   "paytm": {
     "legalName": "One97 Communications Limited (Paytm)",
     "grievanceUrl": "https://paytm.com/company/grievance",
     "nchCompanyHint": "Paytm",
-    "chatHint": "Use in-app Help → Contact support"
+    "chatHint": "Use in-app Help → Contact support",
+    "escalation": [
+      "Level 1: in-app Help and Support.",
+      "Level 2: the Customer Resolution Team at wecare@paytm.com for UPI, recharges and bill payments. First reply within 24 hours."
+    ]
   }
 }

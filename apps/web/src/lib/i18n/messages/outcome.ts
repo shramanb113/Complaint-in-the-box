@@ -15,7 +15,7 @@ export interface OutcomeStrings {
   thanksTitle: string;
   thanksBody: string;
   home: string;
-  errors: { invalid: string; limit: string; save: string };
+  errors: { invalid: string; limit: string; save: string; missing: string };
   summary: { title: string; line: string; step: string; note: string };
   stepNames: { chat: string; grievance_officer: string; helpline: string; commission: string; other: string };
 }
@@ -44,6 +44,7 @@ export const outcomeMessages = defineMessages<OutcomeStrings>(
     home: "Back to the home page",
     errors: {
       invalid: "Something was missing. Please answer the first two questions.",
+      missing: "This link does not say which company it is about. Please open it again from your letter page.",
       limit: "Too many answers from this connection for now. Please try again in an hour.",
       save: "We could not save that. Please try again in a moment.",
     },
@@ -78,6 +79,7 @@ export const outcomeMessages = defineMessages<OutcomeStrings>(
     home: "होम पेज पर वापस",
     errors: {
       invalid: "कुछ छूट गया। कृपया पहले दो सवालों के जवाब दें।",
+      missing: "इस लिंक में नहीं बताया गया कि यह किस कंपनी के बारे में है। कृपया इसे अपने पत्र वाले पेज से दोबारा खोलें।",
       limit: "इस कनेक्शन से अभी बहुत जवाब आ चुके हैं। कृपया एक घंटे बाद कोशिश करें।",
       save: "हम इसे सेव नहीं कर पाए। कृपया थोड़ी देर बाद फिर कोशिश करें।",
     },

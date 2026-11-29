@@ -37,6 +37,16 @@ export {
   type NoCompensationReason,
 } from "./airline";
 export { buildAirlineLetter, type AirlineParties } from "./airlineLetter";
+export {
+  assessFailedTransaction,
+  buildFailedTransactionLetter,
+  COMPENSATION_PER_DAY_INR,
+  FAILED_TAT_DAYS,
+  type FailedAssessment,
+  type FailedChannel,
+  type FailedFacts,
+  type FailedParties,
+} from "./failedTransaction";
 export { findMismatches, type Mismatch, type ProofCheck, type TypedFacts } from "./proofCheck";
 export { checkEvidence, evidenceChecklist, MISSING_EVIDENCE_COST, type EvidenceCheck, type EvidenceItem } from "./evidence";
 export {
