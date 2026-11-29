@@ -9,6 +9,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { landingMessages } from "@/lib/i18n/messages/landing";
 import { pickerMessages } from "@/lib/i18n/messages/picker";
 import { fraudMessages } from "@/lib/i18n/messages/fraud";
+import { loanMessages } from "@/lib/i18n/messages/loans";
 import Link from "next/link";
 import { buildSampleLetter } from "@/lib/sample-packet";
 
@@ -23,20 +24,27 @@ export default async function HomePage() {
   const grouped = templatesByCategory();
 
   const fraud = fraudMessages[locale].home;
+  const loan = loanMessages[locale].home;
 
   return (
     <div className="flex flex-col gap-16">
       <TrackOnMount event="landing_view" />
-      <Link
-        href="/fraud"
-        className="-mb-8 flex flex-col gap-1 rounded-card border-[3px] border-ink bg-butter p-4 shadow-hard transition-[translate,box-shadow] duration-[120ms] motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 hover:shadow-hard-lg sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-      >
-        <span>
-          <span className="block font-display text-lg font-extrabold tracking-tight">{fraud.title}</span>
-          <span className="block text-sm font-medium">{fraud.body}</span>
-        </span>
-        <span className="shrink-0 font-display font-extrabold underline decoration-2 underline-offset-4">{fraud.cta} →</span>
-      </Link>
+      <div className="-mb-8 grid gap-3 md:grid-cols-2">
+        {[
+          { href: "/fraud", ...fraud },
+          { href: "/loan-closed", ...loan },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="flex flex-col gap-1 rounded-card border-[3px] border-ink bg-butter p-4 shadow-hard transition-[translate,box-shadow] duration-[120ms] motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 hover:shadow-hard-lg"
+          >
+            <span className="block font-display text-lg font-extrabold tracking-tight">{item.title}</span>
+            <span className="block text-sm font-medium">{item.body}</span>
+            <span className="mt-1 font-display font-extrabold underline decoration-2 underline-offset-4">{item.cta} →</span>
+          </Link>
+        ))}
+      </div>
       <section className="grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,460px)]">
         <div className="flex flex-col items-start gap-6">
           <div className="motion-safe:animate-rise" style={rise(0)}>

@@ -11,6 +11,7 @@ export function SiteFooter({ locale }: { locale: UiLocale }) {
     { href: "/how-it-works", label: t.links.howItWorks },
     { href: "/help", label: t.links.allProblems },
     { href: "/fraud", label: t.links.fraud },
+    { href: "/loan-closed", label: t.links.loanClosed },
     { href: "/legal/disclaimer", label: t.links.disclaimer },
     { href: "/legal/privacy", label: t.links.privacy },
     { href: "/legal/terms", label: t.links.terms },

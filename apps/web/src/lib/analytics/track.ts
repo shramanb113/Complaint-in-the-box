@@ -23,7 +23,10 @@ export type AnalyticsEvent =
   | "fraud_assessed"
   | "fraud_letter_copied"
   | "fraud_email_opened"
-  | "fraud_steps_shared";
+  | "fraud_steps_shared"
+  | "loan_assessed"
+  | "loan_letter_copied"
+  | "loan_email_opened";
 
 export type AnalyticsProps = Record<string, string | number | boolean>;
 

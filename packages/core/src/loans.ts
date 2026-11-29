@@ -202,10 +202,10 @@ export function buildDocumentLetter(facts: DocumentFacts, a: DocumentAssessment,
   return {
     subject: {
       en: late
-        ? `Loan documents not returned ${a.daysLate} days after closure${acct}: ${formatInr(a.compensationInr)} compensation due`
+        ? `Loan documents ${a.daysLate} days past the 30-day RBI deadline${acct}: ${formatInr(a.compensationInr)} compensation due`
         : `Release of loan documents after closure on ${en(facts.closedOn)}${acct}`,
       hi: late
-        ? `लोन बंद होने के ${a.daysLate} दिन बाद भी दस्तावेज़ नहीं मिले${acctHi}: ${formatInr(a.compensationInr)} मुआवज़ा बकाया`
+        ? `लोन दस्तावेज़ RBI की 30 दिन की समय-सीमा से ${a.daysLate} दिन लेट${acctHi}: ${formatInr(a.compensationInr)} मुआवज़ा बकाया`
         : `${hi(facts.closedOn)} को बंद लोन के दस्तावेज़ लौटाने का अनुरोध${acctHi}`,
     },
     body: { en: bodyEn, hi: bodyHi },

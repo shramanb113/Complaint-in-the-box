@@ -57,3 +57,17 @@ _Avoid_: Letter (that word means the refund-dispute set)
 **Ombudsman**:
 The free RBI complaint route a person can use once their bank has had 30 days, under the RBI Integrated Ombudsman Scheme 2026.
 _Avoid_: Banking ombudsman (the pre-2021 name), RBI complaint
+
+## Loan closed
+
+**Loan closed kit**:
+The part of the site that counts what a bank owes a person who has fully repaid a loan, for late documents or an uncorrected credit report, and drafts the letter.
+_Avoid_: Loan tool, NOC tool
+
+**Release deadline**:
+The last day a bank may hold original loan documents after full repayment: 30 days, or 60 when the bank has lost or damaged them.
+_Avoid_: Reply-by date, Reporting deadline
+
+**Delay compensation**:
+The daily amount a bank owes for missing an RBI deadline: ₹5,000 a day for loan documents, ₹100 a day for a credit report complaint.
+_Avoid_: Penalty, fine, interest
