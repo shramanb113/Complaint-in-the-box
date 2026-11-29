@@ -52,6 +52,12 @@ describe("@nyaypatra/core public entry point", () => {
       "SMALL_VALUE_MAX_LOSS",
       "SMALL_VALUE_MAX_PAYOUT",
       "TABLE_1_CAP",
+      "assessDocuments",
+      "assessCreditDispute",
+      "buildDocumentLetter",
+      "buildCreditLetter",
+      "DOCUMENT_PENALTY_PER_DAY",
+      "CREDIT_PENALTY_PER_DAY",
     ];
     for (const name of expected) {
       expect(core, name).toHaveProperty(name);

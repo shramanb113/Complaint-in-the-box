@@ -85,3 +85,22 @@ export type {
   FraudLetter,
   FraudLetterDetails,
 } from "./fraud";
+export {
+  assessDocuments,
+  assessCreditDispute,
+  buildDocumentLetter,
+  buildCreditLetter,
+  DOCUMENT_PENALTY_PER_DAY,
+  CREDIT_PENALTY_PER_DAY,
+} from "./loans";
+export type {
+  DocumentFacts,
+  DocumentAssessment,
+  CreditFacts,
+  CreditAssessment,
+  LenderKind,
+  LoanKind,
+  LoanCoverage,
+  LoanLetterDetails,
+  Letter,
+} from "./loans";
