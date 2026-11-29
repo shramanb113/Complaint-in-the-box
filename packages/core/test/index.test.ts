@@ -43,6 +43,15 @@ describe("@nyaypatra/core public entry point", () => {
       "buildNchBlock",
       "checkFilingReadiness",
       "suggestForum",
+      "assessFraud",
+      "buildFraudLetter",
+      "smallValueCompensation",
+      "addBankWorkingDays",
+      "regimeFor",
+      "NEW_RULES_FROM",
+      "SMALL_VALUE_MAX_LOSS",
+      "SMALL_VALUE_MAX_PAYOUT",
+      "TABLE_1_CAP",
     ];
     for (const name of expected) {
       expect(core, name).toHaveProperty(name);

@@ -59,3 +59,29 @@ export {
   type Row,
   type KitDocument,
 } from "./filing";
+export {
+  assessFraud,
+  buildFraudLetter,
+  smallValueCompensation,
+  addBankWorkingDays,
+  regimeFor,
+  NEW_RULES_FROM,
+  SMALL_VALUE_MAX_LOSS,
+  SMALL_VALUE_MAX_PAYOUT,
+  TABLE_1_CAP,
+} from "./fraud";
+export type {
+  FraudFacts,
+  FraudAssessment,
+  FraudInstrument,
+  FraudCause,
+  FraudRegime,
+  BankKind,
+  AccountKind,
+  Outcome,
+  SmallValue,
+  SmallValueBlock,
+  Coverage,
+  FraudLetter,
+  FraudLetterDetails,
+} from "./fraud";
