@@ -7,7 +7,8 @@ import { FilingReady } from "@/components/packet/filing-ready";
 import { UtrBox } from "@/components/packet/utr-box";
 import { fill } from "@/lib/i18n/define";
 import { track } from "@/lib/analytics/track";
-import { buildMailto } from "@/lib/mailto";
+import { EmailButtons } from "@/components/email-buttons";
+import { buildEmailLinks } from "@/lib/mailto";
 import { buildReminderIcs } from "@/lib/reminder";
 import type { UiLocale } from "@/lib/i18n/locale";
 import { filingMessages } from "@/lib/i18n/messages/filing";
@@ -75,23 +76,22 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
   // The letter goes straight into the email when it fits (see MAILTO_LIMIT); otherwise a short note stands in
   // for it. Either way the click copies the full letter, so a client that trims the link loses nothing.
   const recipient = loadCompanyCatalog()[packet.intake.platform]?.grievanceEmail;
-  const mail = buildMailto({
+  const mail = buildEmailLinks({
     to: recipient,
     subject: artifacts.emailSubject[locale],
     body: artifacts.emailBody[locale],
     fallbackBody: t.emailMailtoNote,
   });
-  const mailHref = mail.href;
   const filenameDate = packet.createdAt.slice(0, 10);
 
-  async function openEmail() {
+  async function openEmail(target: "app" | "gmail" | "outlook" = "app") {
     try {
       await navigator.clipboard.writeText(artifacts.emailBody[locale]);
     } catch {
       // Clipboard API can fail (permissions, insecure context) — the Copy button next to
       // this one covers that case, so the mailto note's instruction just goes unfulfilled.
     }
-    track("email_opened", { lang: locale });
+    track("email_opened", { lang: locale, target });
   }
 
   const outcomeHref = contactEmail
@@ -197,11 +197,11 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
                   onCopied={() => track("copy_clicked", { tab: "email_body", lang })}
                 />
                 {lang === locale ? (
-                  <Button asChild variant="secondary">
-                    <a href={mailHref} onClick={openEmail}>
-                      {t.emailOpen}
-                    </a>
-                  </Button>
+                  <EmailButtons
+                    links={mail}
+                    labels={{ app: t.emailOpen, gmail: t.emailGmail, outlook: t.emailOutlook }}
+                    onOpen={(target) => void openEmail(target)}
+                  />
                 ) : null}
               </div>
               {lang === locale && recipient ? (

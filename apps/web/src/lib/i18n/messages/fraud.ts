@@ -70,6 +70,8 @@ export interface FraudStrings {
     copy: string;
     copied: string;
     openEmail: string;
+    openGmail: string;
+    openOutlook: string;
     mailNote: string;
   };
   disclaimer: string;
@@ -207,6 +209,8 @@ export const fraudMessages = defineMessages<FraudStrings>(
       copy: "Copy",
       copied: "Copied",
       openEmail: "Open in email app",
+      openGmail: "Open in Gmail",
+      openOutlook: "Open in Outlook",
       mailNote: "[The full letter has been copied. Paste it here in place of this line before sending.]",
     },
     disclaimer:
@@ -358,6 +362,8 @@ export const fraudMessages = defineMessages<FraudStrings>(
       copy: "कॉपी करें",
       copied: "कॉपी हो गया",
       openEmail: "ईमेल ऐप में खोलें",
+      openGmail: "Gmail में खोलें",
+      openOutlook: "Outlook में खोलें",
       mailNote: "[पूरा पत्र कॉपी हो गया है। भेजने से पहले इस लाइन की जगह यहाँ पेस्ट करें।]",
     },
     disclaimer:

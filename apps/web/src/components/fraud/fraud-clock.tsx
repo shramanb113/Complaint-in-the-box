@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Button, ChipGroup, CopyButton, DateField, Field, FieldGroup, Input, MoneyField } from "@nyaypatra/ui";
+import { ChipGroup, CopyButton, DateField, Field, FieldGroup, Input, MoneyField } from "@nyaypatra/ui";
 import {
   assessFraud,
   buildFraudLetter,
@@ -20,7 +20,8 @@ import { BANKS } from "@/lib/fraud/banks";
 import { fill } from "@/lib/i18n/define";
 import type { UiLocale } from "@/lib/i18n/locale";
 import type { FraudStrings } from "@/lib/i18n/messages/fraud";
-import { buildMailto } from "@/lib/mailto";
+import { EmailButtons } from "@/components/email-buttons";
+import { buildEmailLinks } from "@/lib/mailto";
 
 export interface FraudClockProps {
   locale: UiLocale;
@@ -371,7 +372,7 @@ function LetterBox({
   set: Record<keyof LetterFields, (v: string) => void>;
 }) {
   const l = t.letter;
-  const mail = buildMailto({ subject: letter.subject[locale], body: letter.body[locale], fallbackBody: l.mailNote });
+  const mail = buildEmailLinks({ subject: letter.subject[locale], body: letter.body[locale], fallbackBody: l.mailNote });
   const inputs: { key: keyof LetterFields; label: string; props?: Record<string, unknown> }[] = [
     { key: "name", label: l.name, props: { autoComplete: "name", maxLength: 80 } },
     { key: "last4", label: l.last4, props: { inputMode: "numeric", maxLength: 4 } },
@@ -407,20 +408,15 @@ function LetterBox({
       </pre>
       <div className="flex flex-wrap gap-3">
         <CopyButton text={`${letter.subject[locale]}\n\n${letter.body[locale]}`} idleLabel={l.copy} doneLabel={l.copied} onCopied={() => track("fraud_letter_copied", {})} />
-        <Button asChild variant="secondary">
-          <a
-            href={mail.href}
-            onClick={() => {
-              // The link carries the letter when it fits; the clipboard always has it, for clients that trim links.
-              navigator.clipboard?.writeText(`${letter.subject[locale]}
-
-${letter.body[locale]}`).catch(() => {});
-              track("fraud_email_opened", {});
-            }}
-          >
-            {l.openEmail}
-          </a>
-        </Button>
+        <EmailButtons
+          links={mail}
+          labels={{ app: l.openEmail, gmail: l.openGmail, outlook: l.openOutlook }}
+          onOpen={(target) => {
+            // The links carry the letter when it fits; the clipboard always has it, for clients that trim links.
+            navigator.clipboard?.writeText([letter.subject[locale], letter.body[locale]].join("\n\n")).catch(() => {});
+            track("fraud_email_opened", { target });
+          }}
+        />
       </div>
     </div>
   );

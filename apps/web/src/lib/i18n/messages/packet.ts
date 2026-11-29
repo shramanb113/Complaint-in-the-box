@@ -19,6 +19,8 @@ export interface PacketStrings {
   tabLabels: { whatsapp: string; email: string; portal: string };
   whatsappSend: string;
   emailOpen: string;
+  emailGmail: string;
+  emailOutlook: string;
   emailMailtoNote: string;
   /** Shown under the email button when we know the company's grievance address. {address} */
   emailRecipient: string;
@@ -77,6 +79,8 @@ export const packetMessages = defineMessages<PacketStrings>(
     tabLabels: { whatsapp: "WhatsApp", email: "Email + PDF", portal: "Portal" },
     whatsappSend: "Send on WhatsApp",
     emailOpen: "Open in email app",
+    emailGmail: "Open in Gmail",
+    emailOutlook: "Open in Outlook",
     emailMailtoNote:
       "[Your full complaint letter has been copied to your clipboard — paste it here, replacing this line, before sending.]",
     emailRecipient:
@@ -146,6 +150,8 @@ export const packetMessages = defineMessages<PacketStrings>(
     tabLabels: { whatsapp: "व्हाट्सऐप", email: "ईमेल + PDF", portal: "पोर्टल" },
     whatsappSend: "व्हाट्सऐप पर भेजें",
     emailOpen: "ईमेल ऐप में खोलें",
+    emailGmail: "Gmail में खोलें",
+    emailOutlook: "Outlook में खोलें",
     emailMailtoNote:
       "[आपका पूरा शिकायत पत्र क्लिपबोर्ड में कॉपी हो गया है — भेजने से पहले इसे यहां पेस्ट करें, इस लाइन की जगह।]",
     emailRecipient:
