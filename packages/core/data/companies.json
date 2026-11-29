@@ -3,7 +3,8 @@
     "legalName": "Flipkart Internet Private Limited",
     "grievanceUrl": "https://www.flipkart.com/helpcentre",
     "nchCompanyHint": "Flipkart",
-    "chatHint": "Use in-app chat → Help Centre"
+    "chatHint": "Use in-app chat → Help Centre",
+    "grievanceEmail": "grievance.officer@flipkart.com"
   },
   "gpay": {
     "legalName": "Google Pay",

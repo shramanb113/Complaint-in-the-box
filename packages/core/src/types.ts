@@ -63,6 +63,11 @@ export interface CompanyInfo {
   grievanceUrl: string;
   nchCompanyHint: string;
   chatHint: string;
+  /**
+   * Where the formal email goes. Optional, and filled only for an address read off the company's own
+   * published page: a wrong recipient silently loses the complaint, so an empty one is better than a guess.
+   */
+  grievanceEmail?: string;
 }
 
 /** Every platform except "other" has an entry, so a lookup can be undefined. */
