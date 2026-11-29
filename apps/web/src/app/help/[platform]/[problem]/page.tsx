@@ -12,6 +12,10 @@ import { seoMessages } from "@/lib/i18n/messages/seo";
 import { PLATFORM_NAMES } from "@/lib/intake/platforms";
 import { parseSeoRoute, relatedPages, seoPages, startHref } from "@/lib/seo-pages";
 import { siteUrl } from "@/lib/site";
+import { outcomeSummary } from "@/lib/outcome-summary";
+import { outcomeMessages } from "@/lib/i18n/messages/outcome";
+import { getServices } from "@/server/services";
+import { logFailure } from "@/server/log-failure";
 
 interface Props {
   params: Promise<{ platform: string; problem: string }>;
@@ -35,7 +39,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const SUMMARY_TTL_MS = 3_600_000;
+const summaryCache = new Map<string, { at: number; value: ReturnType<typeof outcomeSummary> }>();
+
+/**
+ * Off until OUTCOMES_PUBLIC=1: anyone can send a report, so numbers go on a public page only after you have
+ * looked at the table. Cached an hour per page so a page view never costs a database query.
+ */
+async function reportedSummary(platform: string, templateId: string) {
+  if (process.env.OUTCOMES_PUBLIC !== "1") return null;
+  const key = `${platform}:${templateId}`;
+  const hit = summaryCache.get(key);
+  if (hit && Date.now() - hit.at < SUMMARY_TTL_MS) return hit.value;
+  try {
+    const value = outcomeSummary(await getServices().outcomes.listFor(platform, templateId));
+    summaryCache.set(key, { at: Date.now(), value });
+    return value;
+  } catch (error) {
+    logFailure("could not read outcome numbers", error);
+    return null;
+  }
+}
+
 const sectionTitle = "mb-3 font-display text-2xl font-extrabold tracking-tight";
+
+/** Company numbers move slowly, so the page is rebuilt at most once an hour. */
+export const revalidate = 3600;
 
 export default async function HelpPage({ params }: Props) {
   const { platform, problem } = await params;
@@ -50,6 +79,8 @@ export default async function HelpPage({ params }: Props) {
   const heading = `${values.platform}: ${values.problem}`;
   const copy = t.problems[found.templateId];
   const company = loadCompanyCatalog()[found.platform];
+  const summary = await reportedSummary(found.platform, found.templateId);
+  const o = outcomeMessages[locale];
   const related = relatedPages(found);
   const faq = t.page.faq.map((item) => {
     const filled = { q: fill(item.q, values), a: fill(item.a, values) };
@@ -159,6 +190,17 @@ export default async function HelpPage({ params }: Props) {
               <dd>{company.nchCompanyHint}</dd>
             </div>
           </dl>
+        </section>
+      ) : null}
+
+      {summary ? (
+        <section className="rounded-card border-[3px] border-ink bg-butter p-5 shadow-hard">
+          <h2 className={sectionTitle}>{o.summary.title}</h2>
+          <p className="text-base font-medium">{fill(o.summary.line, { ...values, gotMoney: summary.gotMoney, total: summary.total })}</p>
+          {summary.topStep ? (
+            <p className="text-base font-medium">{fill(o.summary.step, { step: o.stepNames[summary.topStep as keyof typeof o.stepNames] ?? summary.topStep })}</p>
+          ) : null}
+          <p className="mt-2 text-sm font-medium">{o.summary.note}</p>
         </section>
       ) : null}
 

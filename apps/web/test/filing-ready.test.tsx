@@ -42,6 +42,10 @@ describe("FilingReady", () => {
     await fill(user, screen.getByLabelText(filingMessages.en.fields.pincode), "411001");
     await fill(user, screen.getByLabelText(filingMessages.en.fields.mobile), "9876543210");
     await fill(user, screen.getByLabelText(filingMessages.en.fields.email), "asha@example.com");
+    // The letter-only facts are complete, but the kit waits until the required proof is answered.
+    expect(screen.queryByText(filingMessages.en.readyTitle)).toBeNull();
+    expect(screen.getByText(/Add these first/)).toBeInTheDocument();
+    for (const button of screen.getAllByRole("button", { name: filingMessages.en.proof.haveNoFile })) await user.click(button);
     expect(screen.getByText(filingMessages.en.readyTitle)).toBeInTheDocument();
     expect(screen.getByText(filingMessages.en.nchTitle)).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/daakhil/i);

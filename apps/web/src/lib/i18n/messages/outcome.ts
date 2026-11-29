@@ -16,6 +16,8 @@ export interface OutcomeStrings {
   thanksBody: string;
   home: string;
   errors: { invalid: string; limit: string; save: string };
+  summary: { title: string; line: string; step: string; note: string };
+  stepNames: { chat: string; grievance_officer: string; helpline: string; commission: string; other: string };
 }
 
 export const outcomeMessages = defineMessages<OutcomeStrings>(
@@ -45,6 +47,13 @@ export const outcomeMessages = defineMessages<OutcomeStrings>(
       limit: "Too many answers from this connection for now. Please try again in an hour.",
       save: "We could not save that. Please try again in a moment.",
     },
+    summary: {
+      title: "What people who used Nyay Patra reported",
+      line: "{gotMoney} of {total} people who reported on {platform}: {problem} got money back, in full or in part.",
+      step: "Most of them were settled at: {step}.",
+      note: "Self-reported and anonymous. Not a ranking, and not a promise about your case.",
+    },
+    stepNames: { chat: "the app chat", grievance_officer: "the Grievance Officer", helpline: "the National Consumer Helpline", commission: "a Consumer Commission", other: "another route" },
   },
   {
     title: "क्या आपका पैसा वापस मिला?",
@@ -72,5 +81,12 @@ export const outcomeMessages = defineMessages<OutcomeStrings>(
       limit: "इस कनेक्शन से अभी बहुत जवाब आ चुके हैं। कृपया एक घंटे बाद कोशिश करें।",
       save: "हम इसे सेव नहीं कर पाए। कृपया थोड़ी देर बाद फिर कोशिश करें।",
     },
+    summary: {
+      title: "Nyay Patra इस्तेमाल करने वालों ने क्या बताया",
+      line: "{platform}: {problem} पर बताने वाले {total} में से {gotMoney} लोगों को पैसा वापस मिला, पूरा या आंशिक।",
+      step: "इनमें से ज़्यादातर का समाधान यहाँ हुआ: {step}।",
+      note: "ये खुद बताए गुमनाम आँकड़े हैं। यह कोई रैंकिंग नहीं है, और आपके मामले का वादा भी नहीं।",
+    },
+    stepNames: { chat: "ऐप की चैट", grievance_officer: "शिकायत अधिकारी", helpline: "राष्ट्रीय उपभोक्ता हेल्पलाइन", commission: "उपभोक्ता आयोग", other: "कोई और रास्ता" },
   }
 );

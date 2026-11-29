@@ -25,6 +25,8 @@ export interface PacketStore {
 
 export interface OutcomeStore {
   save(outcome: Outcome): Promise<void>;
+  /** Every report for one company and kind of problem: result and step only. */
+  listFor(company: string, situation: string): Promise<{ result: string; step: string }[]>;
 }
 
 export const RATE_WINDOW_MS = 3_600_000;

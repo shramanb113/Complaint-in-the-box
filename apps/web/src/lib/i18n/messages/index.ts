@@ -9,6 +9,7 @@ import { seoMessages } from "./seo";
 import { fraudMessages } from "./fraud";
 import { loanMessages } from "./loans";
 import { outcomeMessages } from "./outcome";
+import { airlineMessages } from "./airline";
 
 /** Every block of site text. The parity test walks this registry, so add each new block here. */
 export const ALL_MESSAGES = {
@@ -23,4 +24,5 @@ export const ALL_MESSAGES = {
   fraud: fraudMessages,
   loans: loanMessages,
   outcome: outcomeMessages,
+  airline: airlineMessages,
 } as const;

@@ -11,7 +11,7 @@ export const shellMessages = defineMessages(
         "This tool drafts text from facts you entered. It is not a lawyer, not the government, and does not file cases for you. Check names, amounts, and dates before you send.",
       notAffiliated: "Not affiliated with any shop, app or bank.",
       contact: "Questions or a deletion request:",
-      links: { howItWorks: "How it works", allProblems: "All problems", fraud: "Bank fraud", loanClosed: "Loan closed", disclaimer: "Disclaimer", privacy: "Privacy", terms: "Terms" },
+      links: { howItWorks: "How it works", allProblems: "All problems", fraud: "Bank fraud", loanClosed: "Loan closed", airline: "Airlines", disclaimer: "Disclaimer", privacy: "Privacy", terms: "Terms" },
     },
     meta: {
       title: "Nyay Patra: a complaint they can't ignore",
@@ -40,7 +40,7 @@ export const shellMessages = defineMessages(
         "यह टूल आपके दिए गए तथ्यों से पत्र का मसौदा तैयार करता है। यह वकील नहीं है, सरकार नहीं है, और आपकी ओर से कोई मामला दर्ज नहीं करता। भेजने से पहले नाम, राशि और तारीख़ें जाँच लें।",
       notAffiliated: "किसी दुकान, ऐप या बैंक से कोई संबंध नहीं।",
       contact: "सवाल या हटाने का अनुरोध:",
-      links: { howItWorks: "यह कैसे काम करता है", allProblems: "सभी समस्याएँ", fraud: "बैंक धोखाधड़ी", loanClosed: "लोन बंद", disclaimer: "अस्वीकरण", privacy: "गोपनीयता", terms: "शर्तें" },
+      links: { howItWorks: "यह कैसे काम करता है", allProblems: "सभी समस्याएँ", fraud: "बैंक धोखाधड़ी", loanClosed: "लोन बंद", airline: "एयरलाइन", disclaimer: "अस्वीकरण", privacy: "गोपनीयता", terms: "शर्तें" },
     },
     meta: {
       title: "Nyay Patra: ऐसी शिकायत जिसे वे अनदेखा न कर सकें",

@@ -49,6 +49,10 @@ export class InMemoryOutcomeStore implements OutcomeStore {
   async save(outcome: Outcome): Promise<void> {
     this.rows.push({ ...outcome });
   }
+
+  async listFor(company: string, situation: string): Promise<{ result: string; step: string }[]> {
+    return this.rows.filter((r) => r.company === company && r.situation === situation).map((r) => ({ result: r.result, step: r.step }));
+  }
 }
 
 export class InMemoryRateLimiter implements RateLimiter {

@@ -30,6 +30,27 @@ export interface FilingStrings {
   };
   addressTypes: { present: string; permanent: string; business: string };
   evidence: { order_confirmation: string; payment_proof: string; photos_video: string; chat_email_trail: string };
+  proof: {
+    privacy: string;
+    needed: string;
+    optional: string;
+    choose: string;
+    replace: string;
+    haveNoFile: string;
+    dontHave: string;
+    undo: string;
+    added: string;
+    checking: string;
+    unreadable: string;
+    mismatch: { amount: string; orderId: string; date: string };
+    blocked: string;
+    packTitle: string;
+    packBody: string;
+    packButton: string;
+    packBuilding: string;
+    packError: string;
+    heading: string;
+  };
   check: string;
   fixThese: string;
   watchOut: string;
@@ -87,6 +108,31 @@ export const filingMessages = defineMessages<FilingStrings>(
       photos_video: "Photos or video",
       chat_email_trail: "Chat or email with the company",
     },
+    proof: {
+      privacy: "Files stay on your phone. Nothing is uploaded.",
+      needed: "Needed",
+      optional: "Optional",
+      choose: "Choose a file",
+      replace: "Change file",
+      haveNoFile: "I have it, but not as a file",
+      dontHave: "I do not have this",
+      undo: "Actually, I have it",
+      added: "Added",
+      checking: "Checking it against what you typed…",
+      unreadable: "We could not read this file. That is fine: please check it yourself.",
+      mismatch: {
+        amount: "We could not find the amount {value} on this file. Check the amount you typed.",
+        orderId: "We could not find the order ID {value} on this file. Check it.",
+        date: "We could not find the date {value} on this file. Check it.",
+      },
+      blocked: "Add these first, or say you do not have them: {items}",
+      packTitle: "Evidence pack",
+      packBody: "Puts your files into one PDF with an index and a label on each (A-1, A-2 and so on) to attach as your documents. Made on this device.",
+      packButton: "Build my evidence pack",
+      packBuilding: "Building…",
+      packError: "One of the files could not be added. Try a screenshot or a PDF instead.",
+      heading: "Evidence",
+    },
     check: "Check my filing",
     fixThese: "Fix these first",
     watchOut: "Worth knowing",
@@ -141,6 +187,31 @@ export const filingMessages = defineMessages<FilingStrings>(
       payment_proof: "भुगतान का सबूत",
       photos_video: "फ़ोटो या वीडियो",
       chat_email_trail: "कंपनी से चैट या ईमेल",
+    },
+    proof: {
+      privacy: "फ़ाइलें आपके फ़ोन में ही रहती हैं। कुछ अपलोड नहीं होता।",
+      needed: "ज़रूरी",
+      optional: "वैकल्पिक",
+      choose: "फ़ाइल चुनें",
+      replace: "फ़ाइल बदलें",
+      haveNoFile: "मेरे पास है, पर फ़ाइल के रूप में नहीं",
+      dontHave: "मेरे पास नहीं है",
+      undo: "असल में मेरे पास है",
+      added: "जुड़ गया",
+      checking: "आपके भरे तथ्यों से मिलान हो रहा है…",
+      unreadable: "हम यह फ़ाइल पढ़ नहीं पाए। कोई बात नहीं: कृपया ख़ुद जाँच लें।",
+      mismatch: {
+        amount: "इस फ़ाइल में राशि {value} नहीं मिली। आपने जो राशि लिखी है, उसे जाँचें।",
+        orderId: "इस फ़ाइल में ऑर्डर ID {value} नहीं मिली। जाँचें।",
+        date: "इस फ़ाइल में तारीख़ {value} नहीं मिली। जाँचें।",
+      },
+      blocked: "पहले ये जोड़ें, या बताएँ कि आपके पास नहीं हैं: {items}",
+      packTitle: "सबूतों की फ़ाइल",
+      packBody: "आपकी फ़ाइलें एक PDF में, इंडेक्स और हर पर लेबल (A-1, A-2…) के साथ, दस्तावेज़ के रूप में लगाने के लिए। यह आपके डिवाइस पर बनती है।",
+      packButton: "मेरी सबूतों की फ़ाइल बनाएँ",
+      packBuilding: "बन रही है…",
+      packError: "एक फ़ाइल जोड़ी नहीं जा सकी। स्क्रीनशॉट या PDF आज़माएँ।",
+      heading: "सबूत",
     },
     check: "मेरी फ़ाइलिंग जाँचें",
     fixThese: "पहले ये ठीक करें",

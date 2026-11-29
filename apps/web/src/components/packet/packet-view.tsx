@@ -133,11 +133,14 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
     track("reminder_downloaded", { all: true });
   }
 
-  function datesWhatsappHref(): string {
+  // The origin is only known in the browser, so the link is filled in after mount: the server and the first
+  // browser render then agree, and there is no hydration mismatch.
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
+  const datesWhatsappHref = (() => {
     const lines = steps.map((step) => `${format(step.date)}: ${t.grievance.steps[step.id]}`).join("\n");
-    const link = `${typeof window === "undefined" ? "" : window.location.origin}${outcomeHref}`;
-    return `https://wa.me/?text=${encodeURIComponent(fill(t.whatNext.shareDatesText, { lines, link }))}`;
-  }
+    return `https://wa.me/?text=${encodeURIComponent(fill(t.whatNext.shareDatesText, { lines, link: `${origin}${outcomeHref}` }))}`;
+  })();
 
   function downloadReminder() {
     const company = packet.intake.companyName ?? t.whatNext.companyFallback;
@@ -366,7 +369,7 @@ export function PacketView({ packet, locale, strings: t, expiresLine, isNew, del
               <Button variant="secondary" onClick={downloadSchedule}>{t.whatNext.remindAll}</Button>
               <p className="text-sm font-medium">{t.whatNext.remindAllHint}</p>
               <Button asChild variant="secondary">
-                <a href={datesWhatsappHref()} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_opened", { dates: true })}>
+                <a href={datesWhatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_opened", { dates: true })}>
                   {t.whatNext.shareDates}
                 </a>
               </Button>

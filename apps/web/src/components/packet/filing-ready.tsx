@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { Button, ChipGroup, CopyButton, DateField, Field, FieldGroup, Input, MoneyField } from "@nyaypatra/ui";
 import {
-  EVIDENCE_KEYS,
   READINESS_MESSAGES,
   buildFilingKit,
   buildNchBlock,
+  checkEvidence,
   checkFilingReadiness,
   loadCompanyCatalog,
   nowToIstYMD,
@@ -17,6 +17,7 @@ import {
   type Packet,
   type ReadinessIssue,
 } from "@nyaypatra/core";
+import { EvidencePanel } from "@/components/packet/evidence-panel";
 import { track } from "@/lib/analytics/track";
 import type { UiLocale } from "@/lib/i18n/locale";
 import type { FilingStrings } from "@/lib/i18n/messages/filing";
@@ -41,6 +42,8 @@ interface Form {
   email: string;
   addressType: "present" | "permanent" | "business";
   evidence: EvidenceKey[];
+  /** Required proof the person said they do not have. Kept so they are not asked again. */
+  evidenceMissing: EvidenceKey[];
 }
 
 const catalog = loadCompanyCatalog();
@@ -69,6 +72,7 @@ function initialForm(packet: Packet): Form {
     email: "",
     addressType: "present",
     evidence: [],
+    evidenceMissing: [],
   };
 }
 
@@ -144,12 +148,16 @@ export function FilingReady({ packet, locale, strings: t, copy, onPrintKit }: Fi
   const intake = packet.intake;
   const facts = useMemo(() => toFacts(form), [form]);
   const readiness = useMemo(() => checkFilingReadiness(intake, facts), [intake, facts]);
+  const proof = useMemo(
+    () => checkEvidence(intake.templateId, form.evidence, form.evidenceMissing),
+    [intake.templateId, form.evidence, form.evidenceMissing],
+  );
   const output = useMemo(
     () =>
-      readiness.ready
+      readiness.ready && proof.blocked.length === 0
         ? { nch: buildNchBlock(intake, facts, catalog), kit: buildFilingKit(intake, facts, catalog) }
         : null,
-    [readiness.ready, intake, facts],
+    [readiness.ready, proof.blocked.length, intake, facts],
   );
   const today = ymdToIsoDate(nowToIstYMD());
 
@@ -265,19 +273,16 @@ export function FilingReady({ packet, locale, strings: t, copy, onPrintKit }: Fi
       </section>
 
       <FieldGroup id="f-evidence" label={t.sections.evidence}>
-        <div className="flex flex-col gap-2">
-          {EVIDENCE_KEYS.map((k) => (
-            <label key={k} className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] font-bold">
-              <input
-                type="checkbox"
-                className="size-5 accent-ink"
-                checked={form.evidence.includes(k)}
-                onChange={(e) => set("evidence", e.target.checked ? [...form.evidence, k] : form.evidence.filter((x) => x !== k))}
-              />
-              {t.evidence[k]}
-            </label>
-          ))}
-        </div>
+        <EvidencePanel
+          packet={packet}
+          locale={locale}
+          strings={t}
+          have={form.evidence}
+          missing={form.evidenceMissing}
+          onHave={(v) => set("evidence", v)}
+          onMissing={(v) => set("evidenceMissing", v)}
+          blocked={proof.blocked}
+        />
       </FieldGroup>
 
       <div className="flex flex-col gap-3" aria-live="polite">

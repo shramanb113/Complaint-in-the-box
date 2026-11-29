@@ -69,6 +69,13 @@ export class PostgresOutcomeStore implements OutcomeStore {
       reportedAt: outcome.reportedAt,
     });
   }
+
+  async listFor(company: string, situation: string): Promise<{ result: string; step: string }[]> {
+    return this.db
+      .select({ result: schema.outcomes.result, step: schema.outcomes.step })
+      .from(schema.outcomes)
+      .where(and(eq(schema.outcomes.company, company), eq(schema.outcomes.situation, situation)));
+  }
 }
 
 export class PostgresRateLimiter implements RateLimiter {
